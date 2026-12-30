@@ -42,7 +42,8 @@ Why steps and not one big write:
    with `viewport: "desktop"`. Read the ids the report lists as `empty`.
 6. **Check it.** Put the pair in a real page and run `check_page` (or
    `npx nodality check`). Read `warnings` and `FAINT_TEXT`, not only
-   `errors`. See `references/verifying.md`.
+   `errors`. With raster effects, serve the page and pass `base`, then read
+   what is listed as not measured too. See `references/verifying.md`.
 
 Report to the user what the page contains and anything a check flagged
 that you left as it is, with the reason.

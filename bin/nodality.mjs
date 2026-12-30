@@ -33,6 +33,7 @@ import os from "node:os";
 import path from "node:path";
 import { prerenderSite } from "../layout/prerender-site.js";
 import { prerender } from "../layout/prerender.js";
+import { scriptJson } from "../lib/codegen.js";
 
 // ─── link-local: test an unreleased library in a real site ─────────
 //
@@ -135,6 +136,13 @@ function showUsage() {
                                               # origin they are served from, so fonts
                                               # and /assets/ load. Exit 1 on findings.
                                               # The same check as the MCP check_page.
+                                              # On a page with raster effects it also
+                                              # measures the text as drawn: contrast
+                                              # lost to an effect (a finding), broken
+                                              # letters and lost content (warnings,
+                                              # exit 0). Uses installed Chrome if there
+                                              # is one, else Playwright's Chromium.
+                                              #   --no-effects  leave that part out
   nodality schema [type] [--check]            # Print the machine-readable element
                                               # schema, derived from the source
                                               # at run time. With a type, print
@@ -389,7 +397,9 @@ function runFanout(cwd, uploadDir, fanoutConfig) {
       const escTitle = escapeHtml(resolvedTitle);
 
       let html = templateHtml
-        .replace(/<title>[^<]*<\/title>/i, `<title>${escTitle}</title>`)
+        // Function replacers: a string replacement reads "$&", "$'" and "$`"
+        // in the item's text as patterns and pastes parts of the template.
+        .replace(/<title>[^<]*<\/title>/i, () => `<title>${escTitle}</title>`)
         .replace(/<body(\s[^>]*)?>/i, (_, attrs = "") => {
           const cleaned = (attrs ?? "").replace(
             new RegExp(`\\s+${escapeRegex(bodyAttr)}="[^"]*"`),
@@ -412,10 +422,12 @@ function runFanout(cwd, uploadDir, fanoutConfig) {
       // social-card scrapers / non-Google crawlers that don't run JS.
       if (jsonLdType && jsonLdFields) {
         const ld = buildItemJsonLd(jsonLdType, jsonLdFields, jsonLdExtra, item);
+        // scriptJson: item text holding "</script" or "<!--" must not end
+        // the script (H7 WEB-API-05).
         const tag = `<script type="application/ld+json" data-seo="1">${
-          JSON.stringify(ld)
+          scriptJson(ld)
         }</script>`;
-        html = html.replace(/<\/head>/i, `${tag}\n</head>`);
+        html = html.replace(/<\/head>/i, () => `${tag}\n</head>`);
       }
 
       fs.writeFileSync(path.join(uploadDir, `${base}-${itemId}.html`), html);
@@ -942,20 +954,30 @@ async function runCheck(rest) {
     console.error("[nodality] check: name one or more HTML files, e.g. npx nodality check upload/index.html --base=http://localhost:4000/");
     process.exit(1);
   }
-  const { checkPage } = await import("../lib/check-page.js");
+  const { checkPage, printable } = await import("../lib/check-page.js");
+  // Playwright answers these by closing its browser, and the process lives on.
+  for (const [signal, code] of [["SIGTERM", 143], ["SIGHUP", 129]]) process.once(signal, () => process.exit(code));
   let findings = 0;
   for (const file of files) {
     const html = fs.readFileSync(file, "utf8");
     const opts = baseArg ? { base: baseArg.slice("--base=".length), waitUntil: "networkidle" } : {};
-    const r = await checkPage(html, opts);
+    if (rest.includes("--no-effects")) opts.effects = false;
+    const r = printable(await checkPage(html, opts));
     if (r.errors[0]?.code === "MISSING_PEER_DEPENDENCY") {
       console.error(`[nodality] check: ${r.errors[0].detail}\n  ${r.errors[0].suggestions.join("\n  ")}`);
       process.exit(1);
     }
     findings += r.errors.length;
-    console.log(r.errors.length ? `✗ ${file} — ${r.errors.length} finding(s)` : `✓ ${file}`);
-    for (const e of r.errors) {
-      console.log(`  ${e.code}  ${e.path}  ${e.got ?? ""}  [${e.viewport}]${e.detail ? `\n    ${e.detail}` : ""}${e.suggestions.length ? `\n    → ${e.suggestions[0]}` : ""}`);
+    const warned = r.warnings.length ? `${r.errors.length ? ", " : " — "}${r.warnings.length} warning(s)` : "";
+    console.log((r.errors.length ? `✗ ${file} — ${r.errors.length} finding(s)` : `✓ ${file}`) + warned);
+    const print = (e, mark) => console.log(`  ${mark}${e.code}  ${e.path}  ${e.got ?? ""}  [${e.viewport}]${e.detail ? `\n    ${e.detail}` : ""}${e.suggestions.length ? `\n    → ${e.suggestions[0]}` : ""}`);
+    for (const e of r.errors) print(e, "");
+    for (const w of r.warnings) print(w, "warning: ");
+    if (r.effects) {
+      const how = { live: "live page", snapshot: "snapshot" };
+      if (r.effects.chains.length) console.log(`  effects measured in ${r.effects.browser} (${r.effects.backends.map((b) => how[b] || b).join(", ")})`);
+      // Said, because silence would read as a pass.
+      for (const n of r.effects.notMeasured) console.log(`  not measured: ${n.path}${n.opName ? `, op ${n.op} (${n.opName})` : ""} [${n.viewport}]: ${n.why}`);
     }
   }
   if (findings) process.exit(1);

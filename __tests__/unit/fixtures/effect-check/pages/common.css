@@ -1,0 +1,11 @@
+/* Page frame only. Everything inside #host is inline-styled, as Nodality
+   emits it: the snapshot backend serialises the subtree without the page's
+   stylesheets, so class-based styling would not survive it (observed while
+   building the harness, see notes/DEVIATIONS.md). */
+html, body { margin: 0; padding: 0; background: #ffffff; }
+body { width: 760px; height: 480px; overflow: hidden; }
+#host { position: absolute; left: 20px; top: 20px; width: 720px; height: 440px; }
+/* Checker variant "no ink": every glyph transparent, every box unchanged. */
+html.p12-noink #host * { color: transparent !important; -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important; caret-color: transparent !important; text-decoration-color: transparent !important; }
+@keyframes p12spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

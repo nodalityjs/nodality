@@ -183,11 +183,14 @@ this.options = obj;
 
 let stra = "";
 
+//@ onTap {function}: A click handler, added with addEventListener("click"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that.
 obj.onTap && this.onTap(obj.onTap);
 
 
+//@ tags {object}: `{open, close}`: names of window events that play the `animation` node's open and close keyframes, besides "sidebar:open" and "sidebar:closed". Only for an animation without `fireAt`.
 obj.tags && super.setTags(obj.tags); // Has to be in both
 
+//@ id {text}: The id attribute, written as given: a leading "#", as page specs write it ("#cta"), is kept. A design node's `target` matches it with or without the "#".
 obj.id && this.res.setAttribute("id",  obj.id);
 obj.id && super.setID(obj.id);
 
@@ -196,16 +199,18 @@ this.commonMethods(obj);
 obj.flex && (this.res.style.display = "flex");
 
 
-//@ fixMobileTap: Suppress the mobile tap highlight and its 300ms delay.
+//@ fixMobileTap: Make the link dependable to tap on touch screens: touch-action: manipulation (no double-tap-zoom delay), pointer-events: auto, cursor: pointer, and position: relative with z-index 1 to lift it above a clipping parent. It does not change the tap highlight; for that use `WebkitTapHighlightColor`.
 obj.fixMobileTap && this.fixMobileTap(obj.fixMobileTap);
 
 
 let rempad = this.removeQuotesFromFirstWord(JSON.stringify(obj.pad));
 obj.pad && (stra += `\n pad: ${rempad},`);
 
+		//@ preffersId: In exported CSS, select this link by its id instead of its `class`.
 		obj.preffersId && (this.preffersId = obj.preffersId);
 		(obj.preffersId != undefined) && (stra += `\n preffersId: ${obj.preffersId},`);
 
+		//@ class: The class name this link's rules are exported under. It is not set on the rendered element.
 		obj.class && super.setClass(obj.class);
 		obj.class && (stra += `\n class: ${jsString(obj.class)},`);
 		//alert(obj.class);
@@ -226,6 +231,7 @@ obj.pad && (stra += `\n pad: ${rempad},`);
 			this.html.push(`<a id="${obj.id.substr(1)}" href="#hello">${obj.text}</a> \n \n`);
 		}
 
+		//@ blastData: Has no effect: it stores a colour that nothing reads. For outlined text use the `blast` node.
 		if (obj.blastData != undefined) {
 			let rem = this.removeQuotesFromFirstWord(JSON.stringify(obj.blastData));
 			super.setAny({ globalBlast: `1px ${obj.blastData.color}` }); // pass this color
@@ -238,22 +244,26 @@ obj.pad && (stra += `\n pad: ${rempad},`);
 		obj.font && (stra += `\n font: ${jsString(obj.font)},`);
 		obj.font && (this.elCSS.push(`font-family: "${obj.font}"; \n`));
 		
+	   //@ fluidc: The older name of `size`: fluid type-scale step "S1"…"S6".
 	   obj.fluidc && this.fluidCopy(obj.fluidc);
 		obj.fluidc && (stra += `\n fluidc: ${jsString(obj.fluidc)},`);
 
 	//	obj.size && (stra += `\n size: "${obj.size}",`);
 
 
+		//@ clampc: Font size from a clamp() table: "S1" 6rem, "S2" 5rem, "S3" 4.25rem, "S4" 3.5rem (each fixed), "S5" 2.75rem to 3.25rem with the viewport. "S6" sets nothing, because its value is not valid CSS. For a fluid size use `size`.
 		obj.clampc && this.clampCopy(obj.clampc);
 
 
 		this.options.id && (stra += `\n id: ${jsString(this.options.id)},`);
 
 
+		//@ align: Text alignment of the label (CSS text-align), e.g. "center". A link is inline-block, as wide as its text, so this shows only with `width` or `block`.
 		obj.align && this.leftAlign(obj.align); // 1145 WOW
 		obj.align && (stra += `\n align: ${jsString(obj.align)},`);
 
 
+		//@ type: Any truthy value renders the link as a block (display: block). Links built from a page spec carry `type: "a"`, so they are blocks; a `new Link()` is inline-block.
 		obj.type && (this.res.style.display = "block");
 		obj.color && this.color(obj.color);
 		obj.color && (stra += `\n color: ${jsString(obj.color)},`);
@@ -294,9 +304,11 @@ obj.pad && (stra += `\n pad: ${rempad},`);
 		
 
 
+		//@ url: The link target, written to href. A page spec writes it as `link`, which the Designer copies here.
 		obj.url && this.res.setAttribute("href", obj.url);
 		stra += `\n url: ${jsString(obj.url)},`;
 
+		//@ text: The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`.
 		obj.text && (this.res.textContent = obj.text);
 		stra += `\n text: ${jsString(obj.text)},`;
 
@@ -304,6 +316,7 @@ obj.pad && (stra += `\n pad: ${rempad},`);
 		// stra += `\n text: "${obj.text}",`;
 
 
+		//@ data {object}: Turns the link into an image link. `{options: {url, img, size, radius, vtn}}` builds an `<a href=url>` around an `<img src=img>` of width `size`, with a 20px left margin; `vtn` is its view-transition-name. It REPLACES the text link: the text and the styles set before it are lost. For an image beside the text use `icon`.
 		if (obj.data){
 		obj.data && this.appendImageAsChild(obj.data, "20px");
  
@@ -317,32 +330,38 @@ obj.pad && (stra += `\n pad: ${rempad},`);
 			(stra += `\n icon: ${stringified},`);
 		}
 
+		//@ shadow {node}: The `shadow` design node, `{op: {name: "shadow", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow.
 		if (obj.shadow){
 			let noiseObject = obj.shadow;
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(noiseObject));
 			 (stra += `\n shadow: ${stringified},`);
 		}
 
+		//@ stroke: Has no effect on Link: the Designer passes the blast node to a link as `blast`.
 		if (obj.stroke) {
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(obj.stroke));
 			obj.stroke && (stra += `\n stroke: ${stringified},`);
 		}
 
+		//@ backgroundOp {node}: The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`.
 		if (obj.backgroundOp) {
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(obj.backgroundOp));
 			stra += `\n backgroundOp: ${stringified},`;
 		}
 
+		//@ marginOp: Has no effect on Link.
 		if (obj.marginOp) {
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(obj.marginOp));
 			stra += `\n marginOp: ${stringified},`;
 		}
 
+		//@ gradient {node}: The `gradient` design node, `{op: {name: "gradient", gradient: "linear-gradient(…)"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient.
 		if (obj.gradient) {
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(obj.gradient));
 			(stra += `\n gradient: ${stringified},`);
 		}
 
+		//@ animation {node}: The `animation` design node, `{op: {name: "animation", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the "sidebar:open" and "sidebar:closed" window events (and those named in `tags`), or once when the page scrolls past `fireAt` ("300px"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation.
 		if (obj.animation) { // This does not fire for nasa link with id #swimoa
 			// alert("PPP" + obj.id);
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(obj.animation));
@@ -355,6 +374,7 @@ obj.pad && (stra += `\n pad: ${rempad},`);
 			(stra += `\n transform: ${stringified},`);
 		}
 
+		//@ blast {node}: The `blast` design node, `{op: {name: "blast", color, width}, range?, target?}`: outlines the letters (transparent fill, a text stroke of `width`, 1px by default) within the node's width range. See Nodes › Blast.
 		if (obj.blast) { // This does not fire for nasa link with id #swimoa
 			// alert("PPP" + obj.id);
 			let stringified = this.removeQuotesFromFirstWord(JSON.stringify(obj.blast));
@@ -489,6 +509,8 @@ if (ft.length > 0){
 
 	
 // animation: "[]"
+		//@ isNavA: Has no effect.
+		//@ span {node}: The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text.
 		this.chainReact(arr, obj.id, keep, obj.isNavA); // pass el name in argument ???
 		this.res.style.zIndex = 1;
 	}

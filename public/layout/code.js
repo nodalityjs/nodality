@@ -106,7 +106,10 @@ class Code extends Animator {
 
 
     set(obj){
-        obj.code && (this.pre.children[0].innerHTML = obj.code);
+        // Text, not HTML: the docs pass source code and leave highlighting to
+        // hljs, which reads textContent. As innerHTML, "a < b" lost its text
+        // and markup in a snippet became elements (H7 WEB-API-05).
+        obj.code && (this.pre.children[0].textContent = obj.code);
         obj.class && this.pre.children[0].setAttribute("class", `${obj.class}`);
         obj.pad && this.pad(obj.pad);
         obj.mar && this.mar(obj.mar);

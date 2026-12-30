@@ -22,6 +22,8 @@
  *   IDENT_KEY                // the pattern, for call sites that chain
  *                            // further replaces onto the same string
  *   jsString(value)          // a value as a quoted, escaped JS string
+ *   scriptJson(value)        // JSON safe to put inside a <script> element
+ *   cssUrl(url)              // a URL as a quoted CSS url() value
  */
 
 // A quoted JSON key whose bare form is a valid JS identifier. Anything
@@ -62,4 +64,31 @@ function jsString(value) {
 	return JSON.stringify(String(value));
 }
 
-export { toObjectSource, unquoteKeys, keyPattern, jsString };
+/**
+ * JSON for the inside of a <script> element (JSON-LD, inline data). The HTML
+ * parser ends a script at the first "</script" and treats "<!--" specially,
+ * whatever JSON.stringify left in the text, so every "<" is written as the
+ * JSON escape \u003c: the parser never sees one, and JSON.parse reads the
+ * same value back. U+2028/U+2029 are escaped too, for script that is JS.
+ * (H7 review WEB-API-05.)
+ */
+function scriptJson(value) {
+	const json = JSON.stringify(value);
+	if (json === undefined) return json;
+	return json.replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+/**
+ * A URL as a CSS `url("…")` value. Unquoted, a URL holding ")" closes the
+ * url() and the rest is read as CSS: "a.jpg), url(https://other/t.gif)"
+ * paints a second image. Quoted, with the characters that could end the
+ * string written as CSS escapes, the whole value is one URL.
+ */
+function cssUrl(url) {
+	// String(url) as the unquoted form had it: no URL still reads "undefined",
+	// so pages without one render byte for byte as before.
+	const s = String(url).replace(/[\\"\n\r\f]/g, (c) => "\\" + c.charCodeAt(0).toString(16) + " ");
+	return `url("${s}")`;
+}
+
+export { toObjectSource, unquoteKeys, keyPattern, jsString, scriptJson, cssUrl };

@@ -1,0 +1,339 @@
+{
+ "about": "Pages, chains and expected values from the deposited data of paper P12 (computers-p12-data-code v2, https://doi.org/10.5281/zenodo.24307023, MIT, Filip Vabroušek, Roman Jašek, Radek Vala). `source` is the file and line under data/results/. Measured there in Chrome on macOS: 159.0.8154.113 for r1/, 157.0.8103.38 for checker-results.jsonl.",
+ "rows": [
+  {
+   "source": "checker-results.jsonl line 29",
+   "id": "contrast-028",
+   "page": "hero",
+   "chain": [
+    {
+     "op": "flow",
+     "strength": 2,
+     "scale": 114,
+     "speed": 0,
+     "seed": 90
+    },
+    {
+     "op": "hexalize",
+     "size": 28
+    },
+    {
+     "op": "edges",
+     "color": "#ffffff",
+     "strength": 0.2
+    },
+    {
+     "op": "dither",
+     "levels": 7,
+     "amount": 0.56
+    },
+    {
+     "op": "duotone",
+     "colors": [
+      "#4b5029",
+      "#6c6c46"
+     ]
+    },
+    {
+     "op": "aberration",
+     "amount": 1.1
+    }
+   ],
+   "contrastOps": [
+    4
+   ],
+   "contrast": [
+    1.53,
+    1.38,
+    1.35
+   ]
+  },
+  {
+   "source": "checker-results.jsonl line 33",
+   "id": "contrast-032",
+   "page": "form",
+   "chain": [
+    {
+     "op": "dither",
+     "levels": 8,
+     "amount": 0.36
+    },
+    {
+     "op": "halftone",
+     "size": 7,
+     "angle": 28,
+     "ink": "#082f49",
+     "paper": "#ffffff",
+     "amount": 0.18
+    },
+    {
+     "op": "duotone",
+     "colors": [
+      "#5e7968",
+      "#3d6146"
+     ]
+    }
+   ],
+   "contrastOps": [
+    2
+   ],
+   "contrast": [
+    1.4,
+    1.34,
+    1.4,
+    1.34,
+    1.4,
+    1.32,
+    1.34,
+    1.4,
+    1.32
+   ]
+  },
+  {
+   "source": "checker-results.jsonl line 71",
+   "id": "fallbackloss-070",
+   "page": "hero",
+   "chain": [
+    {
+     "op": "aberration",
+     "amount": 1.4,
+     "live": false
+    },
+    {
+     "op": "hexalize",
+     "size": 34
+    },
+    {
+     "op": "duotone",
+     "colors": [
+      "#082f49",
+      "#f8fafc"
+     ]
+    },
+    {
+     "op": "halftone",
+     "size": 8,
+     "angle": 38,
+     "ink": "#0b1b2b",
+     "paper": "#ffffff",
+     "amount": 0.07
+    },
+    {
+     "op": "flow",
+     "strength": 5,
+     "scale": 91,
+     "speed": 0,
+     "seed": 56
+    }
+   ],
+   "contrastOps": [],
+   "contrast": [
+    10.72,
+    7.41,
+    6.61
+   ],
+   "lost": [
+    "div:css-animation",
+    "img:external-image"
+   ]
+  },
+  {
+   "source": "r1/e3-checker.jsonl line 69",
+   "id": "rnd-058",
+   "page": "form",
+   "chain": [
+    {
+     "op": "duotone",
+     "colors": [
+      "#16919c",
+      "#0a43f8"
+     ]
+    },
+    {
+     "op": "hexalize",
+     "size": 13.63,
+     "lift": 0.07,
+     "by": "static"
+    },
+    {
+     "op": "offset",
+     "strength": 13.32,
+     "radius": 869.15,
+     "by": "static"
+    },
+    {
+     "op": "dither",
+     "size": 0.5,
+     "levels": 9,
+     "amount": 0.15,
+     "mono": false,
+     "ink": "#196768",
+     "paper": "#85583a"
+    }
+   ],
+   "contrastOps": [
+    0
+   ],
+   "contrast": [
+    1.67,
+    1.44,
+    1.62,
+    1.43,
+    1.63,
+    1.35,
+    1.44,
+    1.59,
+    1.37
+   ],
+   "shape": [
+    0.981,
+    0.968,
+    0.962,
+    0.969,
+    0.949,
+    0.875,
+    0.94,
+    0.95,
+    0.967
+   ],
+   "shapeSource": "r1/e3-shape.jsonl"
+  },
+  {
+   "source": "r1/e3-checker.jsonl line 93",
+   "id": "rnd-089",
+   "page": "hero",
+   "chain": [
+    {
+     "op": "halftone",
+     "size": 7.55,
+     "angle": 19.07,
+     "ink": "#ae5c2f",
+     "paper": "#af86a1",
+     "amount": 0.96
+    }
+   ],
+   "contrastOps": [
+    0
+   ],
+   "contrast": [
+    1.72,
+    1.68,
+    1.68
+   ],
+   "shape": [
+    0.981,
+    0.638,
+    0.664
+   ],
+   "shapeSource": "r1/e3-shape.jsonl"
+  },
+  {
+   "source": "r1/e6-clean.jsonl line 18",
+   "id": "c010",
+   "page": "form",
+   "chain": [
+    {
+     "op": "offset",
+     "by": "static",
+     "strength": 10,
+     "radius": 213
+    },
+    {
+     "op": "hexalize",
+     "size": 34
+    },
+    {
+     "op": "flow",
+     "strength": 6,
+     "scale": 125,
+     "speed": 0,
+     "seed": 49
+    }
+   ],
+   "contrastOps": [],
+   "shapeOps": [
+    1,
+    2
+   ]
+  },
+  {
+   "source": "r1/e6-clean.jsonl line 24",
+   "id": "c017",
+   "page": "hero",
+   "chain": [
+    {
+     "op": "offset",
+     "by": "static",
+     "strength": 14,
+     "radius": 233
+    },
+    {
+     "op": "aberration",
+     "amount": 1.1
+    },
+    {
+     "op": "dither",
+     "levels": 11,
+     "amount": 0.48
+    },
+    {
+     "op": "duotone",
+     "colors": [
+      "#1e1b4b",
+      "#fdf2f8"
+     ]
+    }
+   ],
+   "contrastOps": [],
+   "shapeOps": []
+  },
+  {
+   "source": "r1/e6-clean.jsonl line 57",
+   "id": "c050",
+   "page": "form",
+   "chain": [
+    {
+     "op": "offset",
+     "by": "static",
+     "strength": 4,
+     "radius": 200
+    },
+    {
+     "op": "aberration",
+     "amount": 1.3
+    },
+    {
+     "op": "flow",
+     "strength": 6,
+     "scale": 95,
+     "speed": 0,
+     "seed": 52
+    }
+   ],
+   "contrastOps": [],
+   "shapeOps": []
+  },
+  {
+   "source": "r1/e6-clean.jsonl line 126",
+   "id": "c119",
+   "page": "city",
+   "chain": [
+    {
+     "op": "flow",
+     "strength": 6,
+     "scale": 101,
+     "speed": 0,
+     "seed": 87
+    },
+    {
+     "op": "hexalize",
+     "size": 28
+    }
+   ],
+   "contrastOps": [],
+   "shapeOps": [
+    1
+   ]
+  }
+ ]
+}

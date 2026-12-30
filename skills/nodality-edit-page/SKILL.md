@@ -31,7 +31,8 @@ Editing does not mean regenerating. The full background is in the
    exactly too.
 6. **Check what changed.** `preview` at the viewport the change was about,
    then `check_page`. Confirm the change is there and that nothing else
-   moved.
+   moved. If you touched a raster effect, check the served page (`base`),
+   because a preview runs no effects.
 
 Tell the user which element (by id) you changed and how; if you had to
 stop at step 2, say which parts were not recovered.

@@ -1,0 +1,137 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "code": "HORIZONTAL_OVERFLOW",
+   "path": "html",
+   "got": 2000,
+   "suggestions": [
+    "maxWidth: \"100%\" on whichever element the other findings name"
+   ],
+   "valid": [
+    "the document may not be wider than the viewport"
+   ],
+   "detail": "the document is 2000px wide in a 390px viewport",
+   "nod": null,
+   "viewport": "mobile"
+  },
+  {
+   "code": "CONTROL_WITHOUT_LABEL",
+   "path": "#name",
+   "got": "input",
+   "suggestions": [
+    "label: \"<what the field is for>\"  (input, labelInput, picker)",
+    "text: \"<what the control does>\"  (button, a)"
+   ],
+   "valid": [
+    "every control needs a name assistive technology can announce; a placeholder is not one"
+   ],
+   "detail": "no text and no accessible name",
+   "nod": null,
+   "viewport": "mobile, desktop"
+  },
+  {
+   "code": "TAP_TARGET_TOO_SMALL",
+   "path": "#tiny",
+   "got": "12x12",
+   "suggestions": [
+    "keySet: { key: \"min-height\", value: \"44px\" }",
+    "keySet: { key: \"min-width\", value: \"44px\" }",
+    "pad: [{ a: 12 }]"
+   ],
+   "valid": [
+    "at least 24x24 CSS pixels, per WCAG 2.2 AA target size (minimum)"
+   ],
+   "detail": "below the 24x24 minimum",
+   "nod": null,
+   "viewport": "mobile, desktop"
+  },
+  {
+   "code": "ELEMENT_OVERFLOWS_VIEWPORT",
+   "path": "#wide",
+   "got": 2000,
+   "suggestions": [
+    "maxWidth: \"100%\"",
+    "width: \"100%\"",
+    "breakWord: true"
+   ],
+   "valid": [
+    "nothing may extend past the right edge of the viewport"
+   ],
+   "detail": "extends 1610px past the 390px viewport",
+   "nod": null,
+   "viewport": "mobile"
+  },
+  {
+   "code": "HEADING_LEVEL_SKIPPED",
+   "path": "#main > h4",
+   "got": "H4",
+   "suggestions": [
+    "tag: \"h<the next level down>\""
+   ],
+   "valid": [
+    "`tag` sets the heading level independently of the size scale, so the outline can be correct without changing the design"
+   ],
+   "detail": "h1 is followed by h4",
+   "nod": null,
+   "viewport": "mobile, desktop"
+  },
+  {
+   "code": "LOW_CONTRAST",
+   "path": "#pale",
+   "got": "1.74:1",
+   "suggestions": [
+    "color: \"<a darker or lighter text colour>\"",
+    "background: \"<a background with more separation>\""
+   ],
+   "valid": [
+    "4.5:1 for body text, 3:1 at 24px or at 18.66px bold"
+   ],
+   "detail": "needs 4.5:1 at 16px",
+   "nod": null,
+   "viewport": "mobile, desktop"
+  },
+  {
+   "code": "HORIZONTAL_OVERFLOW",
+   "path": "html",
+   "got": 2000,
+   "suggestions": [
+    "maxWidth: \"100%\" on whichever element the other findings name"
+   ],
+   "valid": [
+    "the document may not be wider than the viewport"
+   ],
+   "detail": "the document is 2000px wide in a 1280px viewport",
+   "nod": null,
+   "viewport": "desktop"
+  },
+  {
+   "code": "ELEMENT_OVERFLOWS_VIEWPORT",
+   "path": "#wide",
+   "got": 2000,
+   "suggestions": [
+    "maxWidth: \"100%\"",
+    "width: \"100%\"",
+    "breakWord: true"
+   ],
+   "valid": [
+    "nothing may extend past the right edge of the viewport"
+   ],
+   "detail": "extends 720px past the 1280px viewport",
+   "nod": null,
+   "viewport": "desktop"
+  }
+ ],
+ "viewports": [
+  "mobile",
+  "desktop"
+ ],
+ "ids": [
+  "main",
+  "top",
+  "pale",
+  "name",
+  "tiny",
+  "wide"
+ ]
+}

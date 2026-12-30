@@ -34,6 +34,37 @@ Read the vocabulary instead of guessing it: `npx nodality mcp` serves
 `list_ops` (nodes) and `get_schema` (elements), and `validate_nodes`
 checks a pair before it renders. Without MCP: `schema.json` next to this
 file, and `validateNodes` from `nodality/validate`.
+
+Check the rendered page with `npx nodality check <page.html>
+--base=<url>`, `checkPage` from `nodality/check`, or the MCP tool
+`check_page`. It needs Playwright. The report is
+`{ ok, errors, warnings, viewports, ids }`, and only `errors` make the
+command exit 1. A page with scripts also gets `effects`. When raster effects
+run on it, the text is measured as drawn:
+
+| Finding | Meaning | In |
+|---|---|---|
+| `EFFECT_LOW_CONTRAST` | under 4.5:1 (3:1 for large text) with the effect, over it without | `errors` |
+| `EFFECT_BREAKS_TEXT` | the letters change shape (score under 0.82, 1 is unchanged) | `warnings` |
+| `EFFECT_LOSES_CONTENT` | the snapshot fallback drops an image, a web font, a CSS animation, or margins and sizes that come from a stylesheet. `got: "layout"`: drawn on a canvas, the text moves, whatever the op. `got: "nothing drawn"`: the page has more effects than the browser keeps drawing, about 16 in Chrome | `warnings` |
+
+Each has `op` and `opName`, the op's number and name in the chain on that
+element. `effects.browser` and `effects.backends` say what was measured:
+installed Chrome, or Playwright's Chromium with the snapshot fallback.
+`effects.notMeasured` lists what a page at rest cannot show, and says when a
+page with scripts started no effect at all, with the scripts that did not
+load or threw, or was still starting effects after 8 seconds. Those have not
+passed. An effect that moves is measured at one
+moment. The check stops after three minutes (`effectsLimitMs`) and keeps what
+it has. `effects: false` (`--no-effects`) leaves all of this out. With `base`,
+the page's scripts run as if that server had sent them, so do not check
+untrusted HTML with it.
+
+`validateNodes` warns with `PARAM_OUT_OF_RANGE` when a raster parameter is
+outside a limit the effect's own code sets, or outside the range the effect
+is made for. The message says which. `mask`, `noise`, `merge`,
+`echo` and `blobs`, and `points` and `animation` on `copy`, have no such
+limits and are not checked.
 Guide: https://nodalityjs.github.io/docs/agents/start
 
 ## Pages

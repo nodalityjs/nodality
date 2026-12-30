@@ -1,10 +1,11 @@
 /*!
- * nodality v1.5.10
+ * nodality v1.7.0
  * (c) 2026 Filip Vabrousek
  * License: MIT
  */
 
 import {Animator} from "./animator.js";
+import { cssUrl } from "../lib/codegen.js";
 
  
 
@@ -77,7 +78,8 @@ class ZoomCard extends Animator {
         img.style.width = "100%";
         img.style.height = "100%";
         img.style.transition = '0.9s';
-        img.style.backgroundImage = `url(${this.imageUrl})`;
+        // Quoted: an unquoted URL holding ")" could add a second image.
+        img.style.backgroundImage = cssUrl(this.imageUrl);
         img.style.backgroundSize = "cover";
         img.style.backgroundPostion = "cover";
         img.style.backgroundRepeat = 'no-repeat';

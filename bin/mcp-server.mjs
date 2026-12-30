@@ -181,7 +181,19 @@ const TOOLS = [
       "below the WCAG contrast minimum, and a shop product whose loading " +
       "copy sits somewhere other than the loaded element (the shop script is " +
       "blocked, so this needs no store). For a prerendered site page, pass " +
-      "`base` (the dev server's origin) so its fonts and assets load. Same " +
+      "`base` (the dev server's origin) so its fonts and assets load. On a " +
+      "page whose scripts start raster effects it also measures the text as " +
+      "drawn, with and without the effect, and names the op at fault: " +
+      "EFFECT_LOW_CONTRAST (an error: under the contrast minimum only with " +
+      "the effect on), and in `warnings` EFFECT_BREAKS_TEXT (the letters " +
+      "change shape) and EFFECT_LOSES_CONTENT (the snapshot fallback drops " +
+      "an image, a web font, a CSS animation or stylesheet margins, or " +
+      "drawing the element moves its text). `op` is " +
+      "the op's number in " +
+      "the chain on that element. `effects.notMeasured` lists what a page at " +
+      "rest cannot show, such as pointer effects, and says when no effect " +
+      "started at all: those have not passed. A " +
+      "file from `preview` has no scripts, so no effects to measure. Same " +
       "report shape as validate_nodes; " +
       "`path` in an error is a CSS selector into the rendered page. It " +
       "reports facts, never taste \u2014 it will not tell you whether a " +
@@ -192,6 +204,7 @@ const TOOLS = [
         html: { type: "string", description: "Rendered HTML: a document or a fragment." },
         path: { type: "string", description: "Path to an HTML file, e.g. what `preview` returned." },
         base: { type: "string", description: "Origin the page is served from, e.g. http://localhost:4000/ — resolves its /assets/ fonts and styles." },
+        effects: { type: "boolean", description: "false leaves out the raster effect check. Default true." },
       },
     },
   },
@@ -298,8 +311,8 @@ const IMPL = {
   // generator is a build-time script and this server answers in-process. The
   // drift test keeps the committed copy honest, so reading it is not a second
   // source of truth, it is the same one at rest.
-  check_page: async ({ html, path: file, base } = {}) => {
-    const { checkPage } = await import("../lib/check-page.js");
+  check_page: async ({ html, path: file, base, effects } = {}) => {
+    const { checkPage, printable } = await import("../lib/check-page.js");
     let source = html;
     if (!source && file) {
       const { readFile } = await import("node:fs/promises");
@@ -315,7 +328,10 @@ const IMPL = {
         }],
       });
     }
-    return ok(await checkPage(source, base ? { base, waitUntil: "networkidle" } : {}));
+    return ok(printable(await checkPage(source, {
+      ...(base ? { base, waitUntil: "networkidle" } : {}),
+      ...(effects === false ? { effects: false } : {}),
+    })));
   },
 
   get_schema: async ({ type } = {}) => {
@@ -592,6 +608,8 @@ export function serve(input = process.stdin, output = process.stdout) {
   });
   // A closed stdin means the host is gone; exiting keeps no orphans.
   input.on("end", () => process.exit(0));
+  // Playwright answers these by closing check_page's browser, and nothing more.
+  for (const [signal, code] of [["SIGTERM", 143], ["SIGHUP", 129]]) process.once(signal, () => process.exit(code));
 }
 
 // Run when invoked directly (`node bin/mcp-server.mjs`), so the server

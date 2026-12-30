@@ -25,6 +25,10 @@
  * falls back to "" under SSG (canonical-relative).
  */
 
+// JSON-LD goes through scriptJson: a "</script" in a headline must not end
+// the script when the page is serialized (prerender, SSR). H7 WEB-API-05.
+import { scriptJson } from "./codegen.js";
+
 let configuredOrigin = "";
 
 export function setSeoOrigin(origin) {
@@ -125,7 +129,7 @@ export function applySeoMeta(opts) {
     const s = document.createElement("script");
     s.setAttribute("type", "application/ld+json");
     s.setAttribute("data-seo", "1");
-    s.textContent = JSON.stringify(opts.jsonLd);
+    s.textContent = scriptJson(opts.jsonLd);
     return s;
   });
 }

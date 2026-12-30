@@ -1,5 +1,5 @@
 /*!
- * nodality v1.5.10
+ * nodality v1.7.0
  * (c) 2026 Filip Vabrousek
  * License: MIT
  */
@@ -786,6 +786,7 @@ class Animator {
 	(obj.opacity !== undefined) && (this.res.style.opacity = obj.opacity);
 
     // Font weight handling
+    //@ bold {bool}: font-weight: bold. Wins over `weight` when both are given.
     if (obj.bold) {
         this.res.style.fontWeight = "bold";
     } else if (obj.weight != null) {

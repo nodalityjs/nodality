@@ -3,7 +3,7 @@ import { afterLoader } from "../lib/loader.js";
 import { seenAtHandover } from "../lib/handover.js";
 
 
-import { jsString } from "../lib/codegen.js";
+import { jsString, cssUrl } from "../lib/codegen.js";
 class Image extends Animator {
 	constructor(url, type, mode, gcs) {
 		super();
@@ -488,7 +488,8 @@ let obj = options;
 			back.style.height = "500";
 		}
 		
-		back.style.backgroundImage = `url(${url})`;
+		// Quoted: an unquoted URL holding ")" could add a second image.
+		back.style.backgroundImage = cssUrl(url);
 		back.style.backgroundPosition = "center center";
          back.style.backgroundRepeat = "no-repeat";
        

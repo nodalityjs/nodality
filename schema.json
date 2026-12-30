@@ -35,7 +35,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -59,7 +60,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -97,7 +100,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -107,7 +112,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -183,11 +189,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -334,7 +342,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -373,7 +382,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -422,6 +433,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -505,7 +517,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -552,7 +565,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -781,7 +796,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -802,7 +819,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -811,7 +830,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -826,7 +846,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -886,7 +907,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -975,7 +997,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -999,7 +1022,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -1037,7 +1062,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -1047,7 +1074,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -1123,11 +1151,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -1274,7 +1304,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -1313,7 +1344,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -1362,6 +1395,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -1445,7 +1479,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -1492,7 +1527,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -1721,7 +1758,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -1742,7 +1781,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -1751,7 +1792,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -1766,7 +1808,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -1826,7 +1869,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -1915,7 +1959,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -1939,7 +1984,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -1977,7 +2024,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -1987,7 +2036,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -2063,11 +2113,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -2214,7 +2266,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -2253,7 +2306,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -2302,6 +2357,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -2385,7 +2441,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -2432,7 +2489,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -2661,7 +2720,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -2682,7 +2743,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -2691,7 +2754,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -2706,7 +2770,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -2766,7 +2831,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -2855,7 +2921,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -2879,7 +2946,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -2917,7 +2986,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -2927,7 +2998,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -3003,11 +3075,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -3154,7 +3228,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -3193,7 +3268,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -3242,6 +3319,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -3325,7 +3403,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -3372,7 +3451,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -3601,7 +3682,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -3622,7 +3705,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -3631,7 +3716,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -3646,7 +3732,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -3706,7 +3793,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -3795,7 +3883,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -3819,7 +3908,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -3857,7 +3948,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -3867,7 +3960,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -3943,11 +4037,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -4094,7 +4190,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -4133,7 +4230,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -4182,6 +4281,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -4265,7 +4365,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -4312,7 +4413,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -4541,7 +4644,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -4562,7 +4667,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -4571,7 +4678,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -4586,7 +4694,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -4646,7 +4755,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -4735,7 +4845,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -4759,7 +4870,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -4797,7 +4910,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -4807,7 +4922,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -4883,11 +4999,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -5034,7 +5152,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -5073,7 +5192,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -5122,6 +5243,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -5205,7 +5327,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -5252,7 +5375,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -5481,7 +5606,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -5502,7 +5629,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -5511,7 +5640,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -5526,7 +5656,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -5586,7 +5717,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -5675,7 +5807,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -5699,7 +5832,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -5737,7 +5872,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -5747,7 +5884,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -5823,11 +5961,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -5974,7 +6114,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -6013,7 +6154,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -6062,6 +6205,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -6145,7 +6289,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -6192,7 +6337,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -6421,7 +6568,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -6442,7 +6591,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -6451,7 +6602,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -6466,7 +6618,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -6526,7 +6679,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -6631,7 +6785,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -6677,12 +6833,15 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -6752,7 +6911,8 @@
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -6934,7 +7094,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -6977,6 +7139,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -7071,7 +7234,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -7115,7 +7279,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -7325,7 +7491,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "sizes",
@@ -7339,7 +7507,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -7352,7 +7522,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "stype",
@@ -7417,7 +7588,8 @@
         },
         {
           "name": "url",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -7506,7 +7678,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -7530,7 +7703,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -7568,15 +7743,20 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "blast",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `blast` design node, `{op: {name: \"blast\", color, width}, range?, target?}`: outlines the letters (transparent fill, a text stroke of `width`, 1px by default) within the node's width range. See Nodes › Blast."
         },
         {
           "name": "blastData",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect: it stores a colour that nothing reads. For outlined text use the `blast` node."
         },
         {
           "name": "block",
@@ -7586,7 +7766,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -7652,11 +7833,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -7739,7 +7922,9 @@
         },
         {
           "name": "data",
-          "via": "component"
+          "via": "component",
+          "unit": "object",
+          "description": "Turns the link into an image link. `{options: {url, img, size, radius, vtn}}` builds an `<a href=url>` around an `<img src=img>` of width `size`, with a 20px left margin; `vtn` is its view-transition-name. It REPLACES the text link: the text and the styles set before it are lost. For an image beside the text use `icon`."
         },
         {
           "name": "display",
@@ -7766,7 +7951,7 @@
         {
           "name": "fixMobileTap",
           "via": "component",
-          "description": "Suppress the mobile tap highlight and its 300ms delay."
+          "description": "Make the link dependable to tap on touch screens: touch-action: manipulation (no double-tap-zoom delay), pointer-events: auto, cursor: pointer, and position: relative with z-index 1 to lift it above a clipping parent. It does not change the tap highlight; for that use `WebkitTapHighlightColor`."
         },
         {
           "name": "flex",
@@ -7799,7 +7984,8 @@
         },
         {
           "name": "fluidc",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -7833,7 +8019,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -7882,7 +8070,8 @@
         {
           "name": "id",
           "via": "mapper",
-          "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
+          "unit": "text",
+          "description": "The id attribute, written as given: a leading \"#\", as page specs write it (\"#cta\"), is kept. A design node's `target` matches it with or without the \"#\"."
         },
         {
           "name": "inset",
@@ -7891,7 +8080,8 @@
         },
         {
           "name": "isNavA",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect."
         },
         {
           "name": "isolation",
@@ -7958,7 +8148,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -8009,7 +8200,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -8091,7 +8284,7 @@
         {
           "name": "preffersId",
           "via": "component",
-          "description": "Prefer this id when the Designer emits code for the element."
+          "description": "In exported CSS, select this link by its id instead of its `class`."
         },
         {
           "name": "radius",
@@ -8233,7 +8426,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "side",
@@ -8254,7 +8449,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -8263,7 +8460,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -8273,11 +8471,14 @@
         },
         {
           "name": "tags",
-          "via": "component"
+          "via": "component",
+          "unit": "object",
+          "description": "`{open, close}`: names of window events that play the `animation` node's open and close keyframes, besides \"sidebar:open\" and \"sidebar:closed\". Only for an animation without `fireAt`."
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -8334,11 +8535,12 @@
         {
           "name": "type",
           "via": "mapper",
-          "description": "The element type, which selects the mapper that builds it -- \"h1\", \"cards\", \"form\", and so on."
+          "description": "Any truthy value renders the link as a block (display: block). Links built from a page spec carry `type: \"a\"`, so they are blocks; a `new Link()` is inline-block."
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -8424,7 +8626,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -8448,7 +8651,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -8498,15 +8703,20 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "blast",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `blast` design node, `{op: {name: \"blast\", color, width}, range?, target?}`: outlines the letters (transparent fill, a text stroke of `width`, 1px by default) within the node's width range. See Nodes › Blast."
         },
         {
           "name": "blastData",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect: it stores a colour that nothing reads. For outlined text use the `blast` node."
         },
         {
           "name": "block",
@@ -8516,7 +8726,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -8596,11 +8807,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -8687,7 +8900,9 @@
         },
         {
           "name": "data",
-          "via": "component"
+          "via": "component",
+          "unit": "object",
+          "description": "Turns the link into an image link. `{options: {url, img, size, radius, vtn}}` builds an `<a href=url>` around an `<img src=img>` of width `size`, with a 20px left margin; `vtn` is its view-transition-name. It REPLACES the text link: the text and the styles set before it are lost. For an image beside the text use `icon`."
         },
         {
           "name": "datetime",
@@ -8740,7 +8955,7 @@
         {
           "name": "fixMobileTap",
           "via": "component",
-          "description": "Suppress the mobile tap highlight and its 300ms delay."
+          "description": "Make the link dependable to tap on touch screens: touch-action: manipulation (no double-tap-zoom delay), pointer-events: auto, cursor: pointer, and position: relative with z-index 1 to lift it above a clipping parent. It does not change the tap highlight; for that use `WebkitTapHighlightColor`."
         },
         {
           "name": "flex",
@@ -8777,7 +8992,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -8815,7 +9031,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -8864,7 +9082,8 @@
         {
           "name": "id",
           "via": "mapper",
-          "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
+          "unit": "text",
+          "description": "The id attribute, written as given: a leading \"#\", as page specs write it (\"#cta\"), is kept. A design node's `target` matches it with or without the \"#\"."
         },
         {
           "name": "index",
@@ -8897,7 +9116,8 @@
         },
         {
           "name": "isNavA",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect."
         },
         {
           "name": "isolation",
@@ -8976,7 +9196,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -9030,7 +9251,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -9268,7 +9491,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -9297,7 +9522,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -9310,7 +9537,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "stype",
@@ -9329,11 +9557,14 @@
         },
         {
           "name": "tags",
-          "via": "component"
+          "via": "component",
+          "unit": "object",
+          "description": "`{open, close}`: names of window events that play the `animation` node's open and close keyframes, besides \"sidebar:open\" and \"sidebar:closed\". Only for an animation without `fireAt`."
         },
         {
           "name": "text",
-          "via": "component"
+          "via": "component",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -9389,11 +9620,12 @@
         {
           "name": "type",
           "via": "mapper",
-          "description": "The element type, which selects the mapper that builds it -- \"h1\", \"cards\", \"form\", and so on."
+          "description": "Any truthy value renders the link as a block (display: block). Links built from a page spec carry `type: \"a\"`, so they are blocks; a `new Link()` is inline-block."
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "useBrightness",
@@ -9477,6 +9709,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -9545,7 +9778,9 @@
         },
         {
           "name": "animation",
-          "via": "mapper"
+          "via": "mapper",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -9857,7 +10092,8 @@
         {
           "name": "id",
           "via": "mapper",
-          "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
+          "unit": "text",
+          "description": "The id attribute, written as given: a leading \"#\", as page specs write it (\"#cta\"), is kept. A design node's `target` matches it with or without the \"#\"."
         },
         {
           "name": "inset",
@@ -10220,7 +10456,7 @@
         {
           "name": "type",
           "via": "mapper",
-          "description": "The element type, which selects the mapper that builds it -- \"h1\", \"cards\", \"form\", and so on."
+          "description": "Any truthy value renders the link as a block (display: block). Links built from a page spec carry `type: \"a\"`, so they are blocks; a `new Link()` is inline-block."
         },
         {
           "name": "userSelect",
@@ -10275,7 +10511,9 @@
       "params": [
         {
           "name": "animation",
-          "via": "mapper"
+          "via": "mapper",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "dropdown",
@@ -10284,7 +10522,8 @@
         {
           "name": "id",
           "via": "mapper",
-          "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
+          "unit": "text",
+          "description": "The id attribute, written as given: a leading \"#\", as page specs write it (\"#cta\"), is kept. A design node's `target` matches it with or without the \"#\"."
         },
         {
           "name": "items",
@@ -10298,7 +10537,7 @@
         {
           "name": "type",
           "via": "mapper",
-          "description": "The element type, which selects the mapper that builds it -- \"h1\", \"cards\", \"form\", and so on."
+          "description": "Any truthy value renders the link as a block (display: block). Links built from a page spec carry `type: \"a\"`, so they are blocks; a `new Link()` is inline-block."
         }
       ]
     },
@@ -10337,7 +10576,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -10374,7 +10614,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -10412,7 +10654,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -10422,7 +10666,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -10502,11 +10747,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -10661,7 +10908,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -10699,7 +10947,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -10748,6 +10998,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -10839,7 +11090,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -10890,7 +11142,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -11126,7 +11380,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -11147,7 +11403,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -11156,7 +11414,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -11231,7 +11490,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -11300,7 +11560,8 @@
         {
           "name": "id",
           "via": "mapper",
-          "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
+          "unit": "text",
+          "description": "The id attribute, written as given: a leading \"#\", as page specs write it (\"#cta\"), is kept. A design node's `target` matches it with or without the \"#\"."
         },
         {
           "name": "items",
@@ -11321,7 +11582,7 @@
         {
           "name": "type",
           "via": "mapper",
-          "description": "The element type, which selects the mapper that builds it -- \"h1\", \"cards\", \"form\", and so on."
+          "description": "Any truthy value renders the link as a block (display: block). Links built from a page spec carry `type: \"a\"`, so they are blocks; a `new Link()` is inline-block."
         }
       ]
     },
@@ -11408,6 +11669,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -11583,6 +11845,7 @@
         {
           "name": "bold",
           "via": "component",
+          "unit": "bool",
           "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
         },
         {
@@ -11844,6 +12107,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "DOM id on the input."
         },
         {
@@ -12378,6 +12642,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -12471,7 +12736,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "title",
@@ -12582,6 +12848,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -12771,7 +13038,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -13033,6 +13301,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -13730,7 +13999,8 @@
         },
         {
           "name": "url",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "width",
@@ -13751,6 +14021,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -13760,7 +14031,8 @@
         },
         {
           "name": "url",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         }
       ]
     },
@@ -13785,6 +14057,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -13824,7 +14097,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -13882,7 +14156,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -13952,7 +14227,8 @@
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -14082,7 +14358,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -14160,6 +14437,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -14273,7 +14551,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -14508,7 +14788,8 @@
         },
         {
           "name": "text",
-          "via": "mapper"
+          "via": "mapper",
+          "description": "The label, set as the link's text. Leave it out for an icon-only link and name the link with `aria: {label}`."
         },
         {
           "name": "textAlign",
@@ -14563,7 +14844,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -14628,6 +14910,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -14662,7 +14945,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alt",
@@ -14671,7 +14955,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -14697,7 +14983,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -14732,11 +15020,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -14805,7 +15095,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -14824,7 +15115,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "group",
@@ -14863,6 +15156,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -14916,7 +15210,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxWidth",
@@ -14937,7 +15232,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "pad",
@@ -15007,7 +15304,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -15028,7 +15327,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -15037,7 +15338,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -15078,7 +15380,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "vtn",
@@ -15169,6 +15472,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -15295,6 +15599,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -15320,6 +15625,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -15364,7 +15670,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -15393,7 +15700,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -15445,11 +15754,15 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "blast",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `blast` design node, `{op: {name: \"blast\", color, width}, range?, target?}`: outlines the letters (transparent fill, a text stroke of `width`, 1px by default) within the node's width range. See Nodes › Blast."
         },
         {
           "name": "block",
@@ -15459,7 +15772,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -15551,11 +15865,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -15734,7 +16050,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -15778,7 +16095,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -15831,6 +16150,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -15927,7 +16247,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -15984,7 +16305,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -16223,7 +16546,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -16253,7 +16578,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -16271,7 +16598,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -16342,7 +16670,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -16465,6 +16794,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -16641,6 +16971,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -16810,6 +17141,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -16980,6 +17312,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -17117,7 +17450,8 @@
         },
         {
           "name": "align",
-          "via": "component"
+          "via": "component",
+          "description": "Text alignment of the label (CSS text-align), e.g. \"center\". A link is inline-block, as wide as its text, so this shows only with `width` or `block`."
         },
         {
           "name": "alignContent",
@@ -17141,7 +17475,9 @@
         },
         {
           "name": "animation",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `animation` design node, `{op: {name: \"animation\", keyframesOpen, keyframesClose, openOptions, closeOptions, fireAt?}, range?, target?}`: plays the open and close keyframes on the \"sidebar:open\" and \"sidebar:closed\" window events (and those named in `tags`), or once when the page scrolls past `fireAt` (\"300px\"). Under prefers-reduced-motion it shows the end state instead. See Nodes › Animation."
         },
         {
           "name": "area",
@@ -17179,7 +17515,9 @@
         },
         {
           "name": "backgroundOp",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `background` design node, as the Designer passes it: within the node's width range the link's background turns green; the node takes no colour. For a background colour use `background`."
         },
         {
           "name": "block",
@@ -17189,7 +17527,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -17265,11 +17604,13 @@
         },
         {
           "name": "clampc",
-          "via": "component"
+          "via": "component",
+          "description": "Font size from a clamp() table: \"S1\" 6rem, \"S2\" 5rem, \"S3\" 4.25rem, \"S4\" 3.5rem (each fixed), \"S5\" 2.75rem to 3.25rem with the viewport. \"S6\" sets nothing, because its value is not valid CSS. For a fluid size use `size`."
         },
         {
           "name": "class",
-          "via": "component"
+          "via": "component",
+          "description": "The class name this link's rules are exported under. It is not set on the rendered element."
         },
         {
           "name": "clipPath",
@@ -17416,7 +17757,8 @@
         },
         {
           "name": "fluidc",
-          "via": "component"
+          "via": "component",
+          "description": "The older name of `size`: fluid type-scale step \"S1\"…\"S6\"."
         },
         {
           "name": "focus",
@@ -17455,7 +17797,9 @@
         },
         {
           "name": "gradient",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `gradient` design node, `{op: {name: \"gradient\", gradient: \"linear-gradient(…)\"}, range?, target?}`: fills the letters with the gradient (background-clip: text) within the node's width range. See Nodes › Gradient."
         },
         {
           "name": "gridTemplateColumns",
@@ -17504,6 +17848,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -17596,7 +17941,8 @@
         },
         {
           "name": "marginOp",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link."
         },
         {
           "name": "maxHeight",
@@ -17643,7 +17989,9 @@
         },
         {
           "name": "onTap",
-          "via": "component"
+          "via": "component",
+          "unit": "function",
+          "description": "A click handler, added with addEventListener(\"click\"). It does not stop the browser following `url`; call `event.preventDefault()` in it for that."
         },
         {
           "name": "opacity",
@@ -17878,7 +18226,9 @@
         },
         {
           "name": "shadow",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `shadow` design node, `{op: {name: \"shadow\", steps, colors, movements, radius}, range?, target?}`: one drop-shadow per step on the label, within the node's width range. See Nodes › Shadow."
         },
         {
           "name": "shadowOp",
@@ -17899,7 +18249,9 @@
         },
         {
           "name": "span",
-          "via": "component"
+          "via": "component",
+          "unit": "node",
+          "description": "The `span` design node, for styling parts of a text. It does not work on Link: each part becomes a nested `<a>` with no href. Use it on Text."
         },
         {
           "name": "spy",
@@ -17908,7 +18260,8 @@
         },
         {
           "name": "stroke",
-          "via": "component"
+          "via": "component",
+          "description": "Has no effect on Link: the Designer passes the blast node to a link as `blast`."
         },
         {
           "name": "tabIndex",
@@ -17979,7 +18332,8 @@
         },
         {
           "name": "url",
-          "via": "component"
+          "via": "component",
+          "description": "The link target, written to href. A page spec writes it as `link`, which the Designer copies here."
         },
         {
           "name": "userSelect",
@@ -18071,6 +18425,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -18185,6 +18540,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -18244,6 +18600,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -18549,6 +18906,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -19163,6 +19521,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -19783,6 +20142,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -20397,6 +20757,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -21011,6 +21372,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -21396,6 +21758,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -21515,7 +21878,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -21806,6 +22170,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -22373,7 +22738,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -22646,6 +23012,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -23177,7 +23544,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -23439,6 +23807,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -23969,7 +24338,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -24249,6 +24619,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {
@@ -24797,7 +25168,8 @@
         {
           "name": "bold",
           "via": "component",
-          "description": "Shorthand for font-weight bold. Overrides `weight` if both are given."
+          "unit": "bool",
+          "description": "font-weight: bold. Wins over `weight` when both are given."
         },
         {
           "name": "border",
@@ -25081,6 +25453,7 @@
         {
           "name": "id",
           "via": "mapper",
+          "unit": "text",
           "description": "This element's DOM id. Also what a design node's `target` names, and what `parse` recovers an element by."
         },
         {

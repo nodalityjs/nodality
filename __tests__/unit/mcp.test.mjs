@@ -45,12 +45,12 @@ function client() {
   });
 
   let id = 0;
-  const send = (method, params) => new Promise((resolve, reject) => {
+  const send = (method, params, limit = 30000) => new Promise((resolve, reject) => {
     const mine = ++id;
     pending.set(mine, resolve);
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: mine, method, params }) + "\n");
     setTimeout(() => reject(new Error(
-      `timed out waiting for ${method}; stderr was: ${stderr || "(empty)"}`)), 30000).unref();
+      `timed out waiting for ${method}; stderr was: ${stderr || "(empty)"}`)), limit).unref();
   });
 
   const notify = (method, params) =>
@@ -555,4 +555,28 @@ test("parse_html reads a page back and says which tier it got", async () => {
     assert.deepEqual(out.unrecovered, [{ index: 2, tag: "div" }]);
     assert.equal(out.ok, false, "a partial read must not report itself complete");
   } finally { c.kill(); }
+});
+
+test("check_page measures raster effects, says so in its description, and can leave them out", async (t) => {
+  const { box, page, serve } = await import("./helpers/effect-pages.mjs");
+  const srv = await serve();
+  const c = client();
+  try {
+    await c.send("initialize", {});
+    const { result: { tools } } = await c.send("tools/list", {});
+    const tool = tools.find((x) => x.name === "check_page");
+    for (const code of ["EFFECT_LOW_CONTRAST", "EFFECT_BREAKS_TEXT", "EFFECT_LOSES_CONTENT", "notMeasured"]) {
+      assert.ok(tool.description.includes(code), `the description names ${code}`);
+    }
+    const html = page(srv.url, box("host"), [["host", [{ op: "duotone", colors: ["#5e7968", "#3d6146"] }]]]);
+    const call = async (more) => JSON.parse((await c.send("tools/call", {
+      name: "check_page", arguments: { html, base: `${srv.url}/`, ...more },
+    }, 120000)).result.content[0].text);
+    const off = await call({ effects: false });
+    if (off.errors[0]?.code === "MISSING_PEER_DEPENDENCY") return t.skip("playwright not installed");
+    assert.equal(off.ok, true);
+    const on = await call({ html: html.replace("Winter relay", "Winter&#x202E; relay") });
+    assert.deepEqual(on.errors.map((e) => [e.code, e.op, e.opName]), [["EFFECT_LOW_CONTRAST", 0, "duotone"]]);
+    assert.ok(on.errors[0].elements.some((e) => e.text === "Winter relay"), "control characters are taken out");
+  } finally { c.kill(); srv.close(); }
 });
