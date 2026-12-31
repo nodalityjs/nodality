@@ -194,6 +194,297 @@ Generated per release from the source diff.
 - Morph stills now respect the element's own `box-sizing` (padded boxes under `border-box` were captured too wide), drop inherited margins below the root, and keep colours painted by page CSS (white text on a coloured panel no longer flashes black).
 - The live HTML-in-Canvas backend speaks both generations of the upload API (`texElementImage2D` and Chrome 155's `texElementSubImage2D`, `layoutsubtree` and `content="drawable"`) and prefers the newer one, instead of silently falling back to snapshots once the old name is removed.
 
+## 1.3.26 — 2026-10-23
+
+### Fixed
+- Fixed a bug affecting React 19.0–19.2 where typing into a field whose value the parent kept in state could wipe the entire rendered host. This happened because the host container's `dangerouslySetInnerHTML` prop was a new `{ __html: "" }` object on every render, causing React to re-apply and clear `innerHTML` even though the content hadn't changed. The prop now uses a single frozen `EMPTY_HTML` constant so the object reference stays stable across renders. React 18 and 19.3+ were unaffected since they compare the `__html` string rather than the object reference.
+
+## 1.3.25 — 2026-10-23
+
+### Added
+- New `nodality/react` entry point exporting `Nodality` (default and named export), a React component for hosting a Nodality render inside a React tree.
+  - Supports a specification regime via `elements`, `nodes`, and `defs` props (rendered through `Des`, with `defs` passed to `Des.defs()`).
+  - Supports a component-code regime via a `view` factory prop, rebuilt according to a `deps` array (same semantics as `useEffect` dependencies).
+  - Accepts `className` and `style` props on the host element.
+  - Emits a `<script type="application/json" data-nodality-for="...">` tag alongside the host `div` so a prerenderer can locate and prerender the specification at build time.
+  - Marked `"use client"` for Next.js App Router compatibility; requires React 18+ (uses `useId`). React is an optional peer dependency.
+  - Ships hand-written type declarations in `lib/react.d.ts`, including exported types `NodalityRenderable` and `NodalityProps`.
+
+## 1.3.24 — 2026-10-06
+
+### Added
+- `colorScheme` style option (e.g. `"light"`) for setting CSS `color-scheme` on an element and its descendants, independent of the page's own color-scheme declaration.
+- `nav.brandLink` option: makes the nav bar's brand a link (e.g. `"/"`) in both `DesktopBar` and `MobileBar`. Without it, the brand is not wrapped in a link.
+- `video.posterBehind` option (bool): paints the poster image behind the video frame, sized per `objectFit`, so autoplaying video no longer flashes blank before the first frame renders. On by default when a poster is set; set `false` if the clip has transparency.
+- New export `linkWrap` from `layout/animator.js`.
+
+### Fixed
+- `Switcher` no longer tears down and re-renders its content on every resize event — it now rebuilds only when the matched view actually changes, preventing flashes, lost focus/scroll state, and interrupted video playback on mobile (where the address bar fires resize events on scroll).
+- Responsive properties set via `resprop`/breakpoints no longer reset to the CSS `initial` value as a fallback; they now fall back to the element's own current value, fixing cases like `display` incorrectly becoming `inline` outside a matched breakpoint.
+- Responsive style updates are now written only when the value actually changes, instead of resetting and re-applying every property on every resize event.
+- `exact` (font size) responsive updates are applied directly instead of re-running the whole `set()` pipeline on every resize.
+
+### Changed
+- `beta-desktop-bar.js` and `beta-mobile-bar.js`: internal use of the new `linkWrap` helper to wrap the rendered brand element in an anchor; the anchor uses `flex` display (not `inline-flex`) to avoid adding extra height from line descender space.
+- `MobileBar`'s serialized option list now includes `brandLink` so it is carried into generated code.
+- Internal rewrite of `resprop`'s breakpoint-application logic in `animator.js` (consolidated reset/override passes into a single pass); no documented behavior change beyond the fixes listed above.
+
+### Removed
+- Removed a leftover debug `<textarea>` that `Switcher` used to append to `document.body`, containing generated code; it was visible on every page using `Switcher`.
+
+## 1.3.23 — 2026-10-05
+
+### Fixed
+- `cursor: "hand"` and `cursor: true` now correctly produce a real pointer cursor (`cursor: "pointer"`) instead of the non-standard `"hand"` keyword, which every browser except Internet Explorer ignores. Affects any element going through the common style handling in `Animator`, as well as `Image`'s `hand()` method and `Text`'s `cursor` option.
+- `checkbox` elements lost the (non-functional) `cursor` option from their declared param list; `cursor` is no longer listed for `checkbox` in `ELEMENT_PARAMS_BY_TYPE`/`ELEMENT_PARAM_UNITS`.
+- Bundled example markup in `element-mapper.js` updated to use `cursor: "pointer"` instead of `cursor: "hand"`.
+
+### Changed
+- `css-cursor` validation now accepts `true` as a valid value, in addition to strings, reflecting that `true` is shorthand for "pointer".
+- Doc comment for `cursor` updated to note `true` means "pointer".
+
+## 1.3.22 — 2026-10-05
+
+### Added
+- `nodality stage` now stamps `?v=<version>` cache-busting query strings into staged modules' relative import specifiers and into the bundle link inside each page's `<script type="importmap">` block, keeping bundle and modules in lockstep after an upgrade.
+- New `--no-cache-bust` flag for `nodality stage` to skip this cache-busting behavior.
+
+### Fixed
+- `layout/image.js`: setting a `gpos` with only a column (or only a row) no longer writes `"undefined"` into the other grid axis, which previously caused the image to be misplaced in an implicit grid row/column.
+
+### Changed
+- `nodality stage` now writes the bundle via read/transform/write instead of a plain file copy, so it can apply cache-busting stamps.
+
+## 1.3.21 — 2026-10-04
+
+### Added
+- New CSS-named style options available on element specs (via `STYLE_OPTIONS`): `alignContent`, `alignItems`, `justifyContent`, `justifyItems`, `justifySelf`, `aspectRatio`, `borderTop`, `borderRight`, `borderBottom`, `borderLeft`, `textDecoration`, `objectFit`, `objectPosition`, and `weight` (font-weight, previously only applied inside `commonMethods`).
+- Nav bars (`DesktopBar`, `MobileBar`) and shop elements (`price`, `productData`, `productMedia`, `variantPicker`, `buy`, and other non-`product`/`store`/`cart` shop kinds) now accept the full set of CSS-named style options plus `pad`/`mar`, instead of needing `keySet` for anything beyond `font`/`color`.
+- New exports from `layout/animator.js`: `STYLE_OPTIONS` and `styleOptionsOf`.
+- New method `Animator.prototype.applyStyleOptions(obj)`, usable standalone by components that build their own options object.
+- `Text` elements (`h1`–`h6`, `p`) now honor `exact` for font size even when `size`/`fluidc`/`clampc` are also set.
+- `element-mapper.js`: `nav` bar now forwards the element's CSS-named style options to the bar itself (excluding `font`, `color`, `background`, `radius`, which keep their own handling/defaults).
+
+### Fixed
+- Bare numeric values for pixel-based style options (`radius`, `width`, `height`, `maxWidth`, `maxHeight`, `minWidth`, `minHeight`, `top`, `left`, `right`, `bottom`, `gap`) are now converted to `px` instead of being silently dropped by the browser.
+- `gpos`: no longer writes `gridRow`/`gridColumn` as the literal string `"undefined"` when only one axis is given; each axis is now set only if provided.
+- Typo-suggestion scoring in `validate-nodes.js` now also favors candidates that contain every letter of the mistyped key in order (e.g. suggesting `color` over `cols` for `colr`).
+- `PARAM_INERT` warning message for `size` on headings/paragraphs now correctly points to `exact` instead of `keySet` for setting an exact font size.
+- `known-inert.js`: removed stale entries (`nav.area`, `nav.cursor`, `nav.height`, `nav.maxHeight`, `nav.maxWidth`, `nav.opacity`, `nav.width`, `nav.zIndex`) now that `nav` actually applies these; added `checkbox.exact` and `sideNav.exact` as newly-recognized inert params (these types render their text via `Text` but don't forward element options to it).
+
+### Changed
+- `layout/animator.js`: the style-options map (`styleMap`) moved out of `commonMethods` into a module-level `STYLE_OPTIONS` constant, with application logic factored into `applyStyleOptions`. Internal refactor; behavior for existing options is unchanged aside from the fixes above.
+- `lib/element-params.generated.js`: regenerated to include all new style option names across element types and units — reflects the additions above, no manual changes.
+- `beta-mobile-bar.js`: generated/serialized code (`toCode`) now also includes any CSS-named style options present on the bar's options, not just the previously fixed list.
+- `nav.keySet` documentation updated to clarify it's now an escape hatch only for CSS that has no dedicated option name.
+
+## 1.3.20 — 2026-10-04
+
+### Added
+- New `nodality check <page.html>...` CLI subcommand that runs `check_page`-style checks on rendered HTML files in a real browser, without needing the MCP server. Supports multiple files and a `--base=<url>` flag, and exits with code 1 if findings are reported.
+- `check_page` MCP tool now accepts a `base` parameter: the origin a prerendered page is served from, used to resolve its `/assets/` fonts and stylesheets so layout checks reflect what a visitor actually sees.
+- `checkPage()` (`lib/check-page.js`) accepts a `base` option, which is injected as a `<base href>` tag into the document before other resources load.
+- `check_page`'s report now also covers a shop product whose loading copy appears somewhere other than the loaded element.
+- CLI usage text documents the new `check` subcommand.
+
+### Changed
+- MCP tool description for `check_page` updated to mention the new shop-loading-shift check and the `base` parameter.
+
+### Fixed
+- Prerendered pages checked via `check_page`/`checkPage()` without a `base` previously measured text in a fallback font (absolute `/assets/...` paths didn't resolve), producing inaccurate clipping/overflow findings.
+
+## 1.3.19 — 2026-10-04
+
+### Added
+- `checkPage` now detects `LOADING_LAYOUT_SHIFT`: for Shopify product contexts (`shopify-context`), the loading placeholder is compared against the stamped loaded template, and a finding is raised if a matching element moves or resizes by more than 8px between the two states.
+- `checkPage` now blocks requests to `cdn.shopify.com/storefront/` while checking a page, so products are always evaluated in their initial (unloaded) state.
+- `raster-ops.js` exports a new `DRIVER_DOCS` object describing each driver's behaviour, including whether its effect is visible at rest.
+- `describeOps()` output now includes `driverDocs` (name + summary per driver) and, for ops with a `needs` stage dependency, a `needs` field.
+- `validateNodes` now warns with `INERT_RASTER_OP` when a raster op requiring an earlier stage (e.g. `edges` needing a `cell`-stage op like `hexalize`) has no qualifying op earlier in the chain on the same target.
+- Image layout: `width()` and `height()` now track which dimensions were explicitly declared via a new internal `declaresDimension(dim)` check (covering options, `keySet` entries, or direct method calls), so setting one dimension no longer resets the other to `"auto"` if that other dimension was explicitly declared.
+
+### Fixed
+- Image: a `resprop` breakpoint that set only `height` (or only `width`) no longer silently resets an explicitly-declared `width` (or `height`) to `"auto"`, which previously shrank the image to its intrinsic ratio.
+- Live raster mode: the 1500ms "no paint event" fallback-to-snapshot timer no longer starts while the document is hidden (e.g. a tab opened in the background); it now starts once the page becomes visible, so backgrounded pages are no longer forced into snapshot mode by default.
+- Snapshot raster mode comment/behavior note corrected: web fonts used by the captured subtree are now fetched and embedded as `data:` URIs rather than never loading (this was already true in code; the doc comment previously said otherwise).
+
+### Changed
+- `hexalize` documentation clarifies that cells away from the active driver focus are left untouched (no magnification, no border), so `by: "hover"` effects are pixel-identical at rest.
+
+## 1.3.18 — 2026-10-03
+
+### Fixed
+- `Shop`'s loading placeholder now renders with `display: contents` instead of as a plain block, so its static children lay out using the product's own grid/flex and gap instead of stacking in normal flow with inline elements (like price and options) collapsing onto one line.
+
+## 1.3.17 — 2026-10-03
+
+### Added
+- New `loop` option for most elements (e.g. `h1`–`h6`, `p`, `img`, `a`, `cards`, `nav`, `sideNav`, `row`, `radio`, `input`, `labelInput`, `filePicker`, `picker`, `button`, `checkbox`, `stack`, `wrap`, `ulist`, `product`): runs a looping Web Animations API animation from a declared `{keyframes, duration, easing, direction, delay}` object, without needing a stylesheet `@keyframes` rule.
+- New `Animator.loop(spec)` method that drives this animation, replacing any previously running loop on re-application rather than stacking it.
+- Respects `prefers-reduced-motion: reduce` by holding on the first frame instead of animating; also skipped when the Web Animations API (`el.animate`) isn't available.
+- Warns via `console.warn` if `loop` is given fewer than two keyframes.
+
+### Changed
+- `video`'s existing boolean `loop` (clip restart) is now distinguished from the new animation `loop`: only an object value triggers the new looping animation, so `loop: true` on `video` no longer gets misinterpreted as an animation request.
+
+## 1.3.16 — 2026-10-02
+
+### Added
+- MCP `schema` tool: when a specific `type` is requested, the response now includes `summary` (`total`, `readByType`, `throughComponents`, `described`) and a reordered `params` list — own-mapper params first, then described params, then the rest, alphabetised within each group.
+- MCP `preview` tool: new `viewport` option (`"phone"` default 390×844, `"desktop"` 1440×900, or a custom `{width, height}`). Response now includes the resolved `viewport`, and an `empty`/`emptyNote` report listing element `id`s that rendered no visible content at the given viewport.
+- `nodality link-local --from=<repo> [--no-build]` CLI command: builds a local nodality checkout and swaps it into the current project's `node_modules/nodality` for pre-release testing. `nodality link-local --undo` reverts to the released version via the lockfile. Every other CLI command now prints a warning while a local build is linked.
+- `nodality mcp --register [--root=<dir>]` CLI command: writes the MCP server entry into `<dir>/.mcp.json` (defaulting to the current directory), so agent sessions started from a parent folder can still reach the project's installed nodality.
+- `install-skill.mjs` now exports `registerMcp(configPath, entry)`, accepting a custom entry object instead of always writing the default.
+- `form` element: new `title` param — sets `aria-label` on the form element and is used as the description for the agent surface's submit tool. Documented in the schema as `form.title`.
+- `check-page`: new `FAINT_TEXT` diagnostic using APCA perceptual contrast, flagging text under 24px that passes WCAG 2 contrast but reads faint, with suggested repairs.
+- `validate-nodes`: new `PARAM_INERT` warning for parameters that a type's schema lists but does not actually use, driven by a new baseline list exported from `lib/known-inert.js` (`KNOWN_INERT`).
+
+### Fixed
+- `a` element's `rounded` option now applies a 0.5rem corner radius via `radius("0.5rem")` instead of calling the deprecated, broken `round()` (which set `border-radius` to `undefined` and logged a deprecation warning).
+- `text-field`'s `radius` option now calls `radius()` instead of the deprecated `round()`, removing a deprecation warning that fired on every page containing a text field.
+- `form` component: string values (e.g. `title`, `action`) are now serialized with `JSON.stringify` instead of naive quoting, fixing generated code that broke when a value contained a quote character.
+
+### Changed
+- `check-page`'s internal contrast helper was refactored to expose background colour separately from luminance, enabling the new APCA-based check; no change to existing `LOW_CONTRAST` behavior.
+
+## 1.3.15 — 2026-10-02
+
+### Added
+- New `Shop` component (`layout/shop.js`) for building static pages with Shopify Storefront Web Components, exported from `nodality` and available as `window.Shop` / `global.Shop`. One class with a `kind` per element type: `store`, `product`, `price`, `productData`, `productMedia`, `variantPicker`, `buy`, `cart`.
+  - Each kind supports a static `fallback: true` form (plain text, image or link) shown until Shopify's data arrives and used by the prerenderer.
+  - `Shop` instances support `.set()`, `.add()` (live children), `.fallback()` (static children), `.toCode()`, and `.render(selector)`.
+  - Also exports `SHOP_SCRIPT`.
+- New declarative element types usable in node specs: `store`, `product`, `price`, `productData`, `productMedia`, `variantPicker`, `buy`, `cart`, mapped via new `ElementMapper` methods (`mapStore`, `mapProduct`, `mapPrice`, `mapProductData`, `mapProductMedia`, `mapVariantPicker`, `mapBuy`, `mapCart`).
+  - `product` reads a `children` content slot.
+  - New per-type fields documented: `store.domain/token/country/language`, `product.handle/children`, `price.text/query`, `productData.query/text`, `productMedia.query/url/alt/width/height`, `variantPicker.text`, `buy.text/mode/cart/store/url`, `cart.theme/target/discountCodes`.
+- New `products` field on the agent-surface node, allow-listing products by id so an agent can read product name/price/options/availability via a generated `get_product_<id>` tool (read-only; no cart/checkout access).
+- New `webmcp-adapter` `product` tool handler: reads the live or static text/actions of a mounted product box.
+- New validation rules: `UNKNOWN_PRODUCT` (unknown id in `products`), `NO_STORE` and `STORE_AFTER_PRODUCT` (warns when a product is declared with no store, or before the page's store element). `products` is now a recognized `AGENT_SURFACE_FIELDS` entry, and a non-empty `products` list also satisfies the "non-empty agent surface" check (previously only `morph` chains or `forms`).
+- `Shop`/commerce param names (`domain`, `token`, `country`, `language`, `handle`, `query`, `mode`, `cart`, `store`, `target`, `discountCodes`, etc.) added to generated `ELEMENT_PARAM_NAMES`, `ELEMENT_PARAMS_BY_TYPE`, and `ELEMENT_PARAM_UNITS` tables.
+- CLI (`bin/nodality.mjs`): `Shop` added to the known-component list used for unused-import detection.
+
+### Changed
+- Agent-surface manifest tool declarations now also strip the internal `productId` field (alongside existing `kind`, `formId`) before being surfaced publicly.
+
+## 1.3.14 — 2026-10-01
+
+### Added
+- `DesktopBar.set()` now applies `obj.color` (to the bar's text colour) and `obj.keySet` after default styles are written, so page-supplied values correctly override defaults.
+- `MobileBar.set()` now applies `obj.color`, `obj.pad` and `obj.keySet` after `setStyles()`, so page-supplied values correctly override defaults.
+- `MobileBar`'s toggle button now gets `type="button"`, `aria-label` (from new `menuLabel` option, default `"Menu"`), and `aria-expanded`, which is kept in sync in `toggleMobileNav()`. Its nav content gets an `id` when `menuId` is supplied, with the button's `aria-controls` pointing at it.
+- Clicking a link inside an open mobile nav now closes the menu automatically.
+- New options `menuLabel` and `menuId` for `MobileBar`/`nav`, listed in `ELEMENT_PARAM_NAMES` and `ELEMENT_PARAMS_BY_TYPE.nav`.
+- New documented `nav` options: `breakpoint`, `font` (also usable value shapes added to `ELEMENT_PARAM_UNITS` for `nav.breakpoint`, `nav.font`, `nav.hamburgerColour`, `nav.menuLabel`).
+- `element-mapper.js` adds a `pageNav(obj, navItems)` static method: when a `nav` element declares `items`, it now builds a real bar (brand, links, background, radius, margin/padding, keySet, hamburger colour, breakpoint, menuLabel/menuId) from those options instead of falling back to the built-in demo navigation.
+- `prerender()`'s stubbed `window.matchMedia` now evaluates combined `min-width`/`max-width` ranges (e.g. `"(min-width: 0px) and (max-width: 1199px)"`) instead of only single-clause queries, fixing `nav`/`Switcher` elements rendering as empty boxes during static generation. Comma-separated (OR) queries still resolve to `false`.
+- `MultiSwitcher.applyView()` now falls back to rendering the widest breakpoint's view when `window.matchMedia` is not a function, instead of leaving the container empty.
+
+### Changed
+- `MobileBar`'s generated `.render()` code (`toCode()`-style output) is now built from a declarative list of serialised options (`background`, `color`, `mar`, `pad`, `resmar`, `respad`, `radius`, `maxHeight`, `hamburgerColour`, `keySet`, `menuLabel`, `menuId`) instead of a fixed template, so previously-dropped options (e.g. `hamburgerColour`) are now included, and `brand` is only emitted when the bar actually has one.
+- Removed a `console.log("Appending brand:", ...)` debug statement from mobile bar rendering.
+
+### Fixed
+- Internal: tidied stray blank lines in `beta-mobile-bar.js`; no behavioural change.
+- Regenerated `ELEMENT_PARAM_NAMES`/`ELEMENT_PARAMS_BY_TYPE`/`ELEMENT_PARAM_UNITS` tables to include the new `nav` options and shapes (internal typo-detection data, keeps drift test passing).
+
+## 1.3.13 — 2026-09-18
+
+### Added
+- New `img.reveal` option to reveal an image through an animated mask as it scrolls into view. Accepts `{mask: "square", size, duration, easing, zoom, offset, delay, once}` and animates `clip-path` and `scale` on scroll.
+- New `reveal()` method on the image layout for applying the scroll-mask effect programmatically.
+- `reveal` recognised as a valid parameter for `img`, `cards`, `nav`, and `sideNav` element types (generated parameter tables updated accordingly).
+
+### Changed
+- `img.reveal` mask starts unmasked (no visible effect) when `window`, `IntersectionObserver`, or `prefers-reduced-motion: reduce` conditions make the reveal impossible to undo, so content is never hidden permanently.
+- Mask geometry is measured in pixels (via `ResizeObserver`) rather than percentage `clip-path` insets, to keep the mask square on non-square frames.
+
+## 1.3.12 — 2026-09-18
+
+### Added
+- `Audio` now supports `set()` (accepting options such as `id`) and `toCode()`, so `{type: "audio"}` elements render instead of throwing a syntax error during mount.
+- `Animator`-derived components automatically get their declared `id` applied to their root node after `set()` runs, without each subclass needing to implement it itself.
+- `RadioGroup`, `SideNav`, and `AreaSwitcher` (which don't route through the shared `set()` wrapping) now explicitly apply an element's `id` to their respective root nodes.
+- `Switcher`-based output (nav, sideNav, multiswitcher) now includes the declared `id` in generated code.
+- `Stack.toCode()` now serializes the element's `id` instead of always emitting `set({})`.
+
+### Fixed
+- `resprop()` no longer wipes `this.options` when called with only breakpoints (as `image`, `code`, and `container`/`wrap` did), which previously crashed image hydration entirely.
+- `reactOnTransform` now validates that a transform node has a `values` array before use, warning and bailing out immediately instead of throwing an uncaught exception later inside a timer.
+- `borderRadius()` now converts a bare number to pixels instead of silently doing nothing.
+- Element ids are now written to the DOM exactly as declared (including a leading `#`) instead of being stripped, fixing pages that select by `[id="#hero"]`.
+- Mapper-built elements that construct their own options object (e.g. table, circle, polygon) now carry the declared `id` into that options object, and a mapper-hardcoded id no longer overrides the element's own declared id (fixed `free` emitting `id: "#3"` for every free element).
+- `Polygon` and the wrapper's default element no longer hardcode a fallback id (`"hex"`, `"first"`) that collided across multiple elements on the same page — hash-prefixed ids are also preserved.
+- Link elements no longer discard the element's own `font` and `pad` in favor of hardcoded defaults (`"Arial"`, `[{ "a": 10 }]`); those now only apply when the element doesn't specify its own.
+
+### Changed
+- Internal: `resprop` calls in `code.js`, `container.js`, and `image.js` now pass the full options object alongside breakpoints.
+
+### Breaking
+- Element `id` attributes are now written to the DOM verbatim (including any leading `#`), rather than having the `#` stripped. Code or selectors relying on the previous normalized (no-hash) attribute value will need updating.
+
+## 1.3.11 — 2026-09-17
+
+### Added
+- `Animator`-driven style options (`width`, `height`, `maxWidth`, `maxHeight`, `radius`, `top`, `left`, `right`, `bottom`, `gap`, etc.) now accept a bare number and apply it as pixels, instead of silently doing nothing.
+- Every element now receives its `id` after rendering, fixing `video` and `table`, which previously accepted an `id` in their options but never applied it to the rendered node.
+- `nav` (Switcher-based) elements now apply their `id`.
+- `copy` and `polygon` elements now use the `id` passed in options instead of always rendering with a hardcoded id (`"first"` / `"hex"`), so multiple instances on a page can be targeted individually.
+- `transform` set directly on an element is no longer discarded when no transform design node exists for it — it is used as a fallback across all mappers that route `transform` through `filtero`.
+- `validateNodes` now returns a `warnings` array alongside `errors`, reporting:
+  - `PARAM_NOT_ON_TYPE`: a recognised option that the given element `type` does not actually read (e.g. `keySet` on `table`).
+  - `BAD_PARAM_VALUE`: a value that doesn't match the parameter's documented shape (e.g. a bare number for a CSS length, an invalid enum value, an out-of-range ratio). Reported as an error for provably inert values (e.g. numeric CSS lengths, bad enums, bad `scale-step`), and as a warning otherwise.
+- New generated exports in `element-params.generated.js`: `ELEMENT_PARAMS_BY_TYPE` (per-type parameter vocabulary) and `ELEMENT_PARAM_UNITS` (declared value shape per `type.param`).
+- `size` on a text element (`h1`–`h6`, `p`) is documented as picking both the font-size step and the rendered heading tag; setting `size` explicitly no longer changes the tag silently — use `tag` instead.
+
+### Fixed
+- `transform` on elements without a matching design node was being overwritten with `undefined` and dropped; it is now preserved.
+
+### Changed
+- Inline `//@` documentation comments across `Animator`, `GridOverlay`, `Video`, and `element-mapper.js` now annotate each option with its value shape (e.g. `{css-length}`, `{bool}`, `{color}`, `{enum(...)}`), used to generate `ELEMENT_PARAM_UNITS`.
+- `ElementMapper.mapType` is now a thin wrapper around the renamed `ElementMapper.dispatchType`, which does the original dispatching; `mapType` additionally applies `id` post-render.
+- `validateNodes` signature unchanged, but its return value gains the `warnings` field described above.
+
+## 1.3.10 — 2026-09-17
+
+### Added
+
+- `video.id`: sets the DOM `id` attribute on a `Video` element, allowing it to be targeted by a node's `target` reference (e.g. for raster ops).
+
+## 1.3.9 — 2026-09-17
+
+### Added
+- New `GridOverlay` layout component/export: draws a blueprint-style grid (lines, intersection registration marks, and positioned readout labels) over a page. Configured via `.set()` with options `columns`, `rows`, `inset`, `color`, `lineWidth`, `lineOpacity`, `marks`, `markSize`, `position`, `zIndex`, `font`, `fontSize`, `letterSpacing`, `uppercase`, `breakpoint`, `mobile`, `readouts`, `raster`, `id`. Exposes `readout(id, text)` to update a label live and `geometry()` to read the current grid layout.
+- New `"gridOverlay"` element `type` supported by `ElementMapper` (via new `mapGridOverlay`).
+- New internal module `lib/grid-geometry.js` exporting `gridGeometry`, `resolveGridOptions`, and `readoutPosition`, the shared grid math used by `GridOverlay`.
+- `Video` gains a second "ambient loop" mode alongside its existing player mode, configurable via new `.set()` options: `sources` (multiple encodings, with MIME type inferred from extension), `poster`, `preload`, `controls`, `loop`, `playsinline`, `muted`, `autoplay` (auto-implies `muted` and `playsinline`, pauses off-screen/hidden-tab, cancelled by `prefers-reduced-motion`), `lazy`, `objectFit`, `aspectRatio`, `label`, `decorative`, `background`, `height`, `maxWidth`, `radius`, `width`, `opacity`, `raster`.
+- `Video` gains new `play()` and `pause()` methods.
+- CLI compiler (`bin/nodality.mjs`) now recognizes `GridOverlay` in its emitted-component tracking.
+- `GridOverlay` added to `lib/designer.js`'s `layout` export map.
+
+### Changed
+- `Video`'s `toCode()` now omits `null`/`undefined` option values and uses shared `toObjectSource` serialization instead of raw `JSON.stringify`, matching other components' generated-code style.
+- `Video.render(el)` now uses optional chaining when querying the selector instead of assuming a match.
+- `element-params.generated.js` regenerated to include the many new parameter names introduced by `GridOverlay` and the expanded `Video` (e.g. `columns`, `rows`, `inset`, `readouts`, `sources`, `autoplay`, `muted`, `playsinline`, `poster`, `preload`, `loop`, etc.).
+
+## 1.3.8 — 2026-09-10
+
+### Fixed
+
+- Fixed a snapshot-rendering bug on mobile Chrome and Safari where content rasterised via `foreignObject` could be laid out and scaled incorrectly, causing effects (e.g. headlines) to render undersized and confined to the top-left corner of the output at high `dpr` values. The SVG is now generated at 1:1 CSS size, and the `dpr` upscale is applied explicitly via a canvas `drawImage` call with a stated destination size, so output is now consistent across engines instead of depending on how each browser interprets `foreignObject`/SVG intrinsic sizing.
+
+### Changed
+
+- The snapshot pipeline's internal image-loading step now resolves with a `<canvas>` element instead of an `<img>` element in the high-dpr rasterisation path (falls back to the `<img>` if a 2D context can't be obtained). This may be visible to code that inspects the resolved object's type, though its rendered output is unchanged/corrected.
+
+## 1.3.7 — 2026-09-10
+
+### Fixed
+- Snapshot capture (`snapshotToImage`) now freezes `font-size`, `line-height`, `letter-spacing`, and `word-spacing` to their computed pixel values unconditionally, not just when written inline with viewport units. This fixes text (e.g. `clamp()` headlines mixing `rem`/`vw`) rendering at the wrong size in captures, particularly on mobile viewports.
+- Web fonts loaded via `@font-face` (including cross-origin sources like Google Fonts) are now embedded into the snapshot as base64 `data:` URIs in an inline `<style>` block, so captured text renders in the correct typeface instead of falling back to a local font. Only font subsets/weights actually used and covering the captured text are embedded, keeping snapshot size down. Any fetch/parse failure silently falls back to prior behaviour (no embedded font).
+
+### Changed
+- Font-face CSS rules are parsed and cached once per page (`FACE_RULES`), and fetched font data is cached per URL (`FONT_DATA_CACHE`), so only the first snapshot on a page pays the cost of resolving and downloading fonts.
+
 ## 1.3.6 — 2026-09-06
 
 ### Added
