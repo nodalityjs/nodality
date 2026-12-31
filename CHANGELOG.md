@@ -2,6 +2,36 @@
 
 Generated per release from the source diff.
 
+## 1.7.0 — 2026-12-31
+
+### Added
+- CLI `check` command and MCP `check_page` tool now measure raster/canvas effects against the text drawn beneath them: errors for `EFFECT_LOW_CONTRAST`, and warnings for `EFFECT_BREAKS_TEXT` and `EFFECT_LOSES_CONTENT`.
+- `check_page` tool gains an `effects` option (boolean, default `true`) to skip the effects check.
+- CLI `check` gains a `--no-effects` flag, matching the MCP option.
+- CLI `check` output now prints warnings, effect measurement summaries (`effects measured in …`), and `not measured` notes for effects/ops that couldn't be assessed.
+- `checkPage` accepts new options `effects`, `effectsBrowser` (`"chrome"` or `"chromium"`), and `effectsLimitMs`.
+- `checkPage` result now includes `warnings` and, when effects were checked, an `effects` field (`browser`, `backends`, `renders`, `chains`, `notMeasured`).
+- New export `printable` from `lib/check-page.js`: strips control/direction-mark characters from a report before printing.
+- New exports from `lib/codegen.js`: `scriptJson` (JSON safe to embed in a `<script>` element) and `cssUrl` (safely quoted CSS `url(...)` value).
+- New internal module `lib/check-effects.js` implementing the effects measurement engine (not a public API).
+- Documented several previously-undocumented `Link` options via inline `//@` annotations (no behavior change): `onTap`, `tags`, `id`, `preffersId`, `class`, `blastData`, `fluidc`, `clampc`, `align`, `type`, `url`, `text`, `data`, `shadow`, `stroke`, `backgroundOp`, `marginOp`, `gradient`, `animation`, `blast`, `isNavA`, `span`.
+- Documented `Animator`'s `bold` option via inline `//@` annotation.
+- `nodality check` CLI help text now describes the effects check and the `--no-effects` flag.
+
+### Fixed
+- `Code.set` now assigns source via `textContent` instead of `innerHTML`, so code containing `<`/`>` is no longer parsed as markup.
+- `Image` and `ZoomCard` now build `background-image` with a quoted, escaped `url("...")` (via `cssUrl`) instead of an unquoted template string, preventing a URL containing `)` from injecting a second background image.
+- `bin/nodality.mjs` fanout now uses function-form `String.replace` callbacks for title/body/JSON-LD injection, avoiding `$&`/`$'`/`` $` `` being interpreted as replacement patterns when present in item text.
+- Fanout JSON-LD is now serialized with `scriptJson` instead of `JSON.stringify`, escaping `<`, U+2028 and U+2029 so item text can't prematurely close the `<script>` tag or break the JS parser.
+- `mcp-server.mjs` and CLI `check` now handle `SIGTERM`/`SIGHUP` by exiting (143/129) so Playwright's browser is closed instead of left orphaned.
+
+### Changed
+- `check_page` MCP tool and CLI `check` now run the output of `checkPage` through `printable` before returning/printing it.
+- MCP tool description and CLI help text for `check`/`check_page` expanded to document the new effects-check behavior.
+
+### Breaking
+- `checkPage`'s returned object now always includes a `warnings` array; code that enumerates or asserts the exact shape of the result may need updating.
+
 ## 1.5.5 — 2026-11-09
 
 ### Added
