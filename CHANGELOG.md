@@ -33,6 +33,81 @@ Generated per release from the source diff.
 - `Code` shows its `code` as plain text. Pass plain source, not HTML: `&lt;`, `<br>` and ready-made highlighting now appear as characters.
 - `checkPage`'s returned object now always includes a `warnings` array; code that enumerates or asserts the exact shape of the result may need updating.
 
+## 1.6.0 — 2026-11-27
+
+### Added
+- New export `entryRange(entry, bare)`: resolves the viewport `[lo, hi]` range of a `resprop`/`respad`/`resmar` entry (named tier, `[lo, hi]` pair, `{min, max}`, or bare number), returning `null` for container/media entries.
+- New export `declaredWidths(elements)`: collects every viewport width at which the spec declares a change (resprop/respad/resmar range edges, nav `breakpoint`s), for use as extra sample points.
+- `respond()` now samples at these declared widths automatically unless `opts.declared === false`.
+- New `opts.neighbours` (ablation: `false` disables sampling at other groups' switch widths).
+- New `opts.nested` (ablation: `false` disables stacking/overflow accounting between nested groups, treating all groups as one batch).
+- New `opts.affineTries` to control the number of bracket probe attempts for affine-fit certification (previously hardcoded to 3).
+- Per-group measurement reports now include `own` (fit ignoring ancestors) and, when relevant, `ancestors` (overflow inherited from an enclosing row).
+
+### Changed
+- `respond()`'s solving strategy is now a single top-down pass instead of iterating multiple passes (`maxPasses` is no longer used/read from `opts`): groups are ordered so an outer group is solved before its descendants, and groups competing for the same row's width are solved in document order within batches.
+- A nested group is now considered wide only if it fits **and** doesn't cause any enclosing row (shown as a row) to overflow; otherwise it stays narrow.
+- Width sampling around declared/neighbour boundaries now also accounts for the scrollbar offset between `innerWidth` and `visualViewport`, measured from the first sample of each level, adding extra samples on both sides when an offset is detected.
+- `PROBE` measurement now also computes `narrow` per group (whether a nav shows its mobile bar, or a row/grid is laid out as a column), included in each probe result.
+
+### Breaking
+- `respond()`'s result always reports `passes: 1` and `converged: true` now; these fields are kept only for compatibility with callers of earlier versions and no longer reflect actual iteration count/convergence behaviour.
+- `opts.maxPasses` is no longer honored by `respond()`.
+
+## 1.5.10 — 2026-11-25
+
+### Fixed
+- Fixed responsive properties with multiple aliases for the same CSS property (e.g. `exact` and `fontSize`) being tracked as separate keys, which could cause the value from one alias to incorrectly overwrite the other depending on sort order — e.g. a `fontSize` set at wide widths could be wiped out by an `exact` entry targeting a narrower breakpoint. All aliases for a property are now merged to a single canonical key (`exact` → `fontSize`), with the property's own name taking precedence when both are present on the same entry. Aliases that resolve to component methods are left untouched.
+- Element options are now correctly looked up under any alias name for a given responsive property, not just its canonical name.
+
+## 1.5.9 — 2026-11-25
+
+### Added
+- New `download` option on the `link` element: setting it saves the linked file instead of opening it. Pass `true` to keep the file's own name, or a string to specify the save-as filename (e.g. `"petr-vabrousek-photos.zip"`). Note: browsers only honour this for same-site files.
+- `download` added to the generated parameter vocabulary (`ELEMENT_PARAM_NAMES`) and to the `a` and `cards` entries in `ELEMENT_PARAMS_BY_TYPE`, so it is recognized for typo-checking on those element types.
+
+## 1.5.8 — 2026-11-22
+
+### Added
+- Five new element types: `tabs`, `disclosure` (native `<details>`), `scroller` (a horizontal row that snaps), `marquee` and `model` (glTF through `<model-viewer>`), exported as `Tabs`, `Disclosure`, `Scroller`, `Marquee` and `Model`.
+- `loader` option on `Des.set()`: a loading curtain in the prerendered HTML that lifts once the page is ready, and fades by itself if no script takes over.
+- `defaults` MCP tool parameter for `validate_nodes` and `preview`, matching `new Des().defaults({...})`: page-wide element options applied to every element that doesn't set the key itself.
+- `Model`, `Disclosure`, `Tabs`, `Scroller`, `Marquee` are now recognized exports by the CLI compiler's import detection, and it now also detects usage via static method calls (e.g. `ElementMapper.lowered(...)`).
+- Many new universal style options applied to every element via `commonMethods` (`STYLE_OPTIONS`): `flexDirection`, scroll-snap (`scrollSnapType`, `scrollSnapAlign`, `scrollSnapStop`), scroll margin/padding, `overscrollBehavior*`, `scrollBehavior`, multi-column (`columns`, `columnWidth`, `columnCount`, `columnFill`, `columnRule`, `breakInside`, `breakBefore`, `breakAfter`), `textWrap`, `fontStretch`, `fontVariationSettings`, `fontVariantNumeric`, `mixBlendMode`, `isolation`, `clipPath` (CSS values only), `textUnderlineOffset`, `textDecorationThickness`, `outline`, `outlineOffset`, and `cssFilter` (maps to CSS `filter`).
+- `border` option now also accepts a plain CSS border shorthand string (e.g. `"1px solid #0B0B0C"`) applied to every element; existing object forms a component recognizes still work.
+- `resprop` entries can now use `{min, max, ...css}`, `{container: {min, max}, ...css}` (container queries), or `{media: "...", ...css}` (any media query, e.g. reduced motion, hover, orientation), in addition to named/numeric breakpoints. Precedence: container, then media, then viewport width.
+- `respad`/`resmar` now also accept `{min, max, values}` and `{container: {min, max}, values}` entry forms, matching `resprop`.
+- `hover` now also responds to keyboard focus (focus-visible), not just pointer hover; new `focus` option for styles that should differ from hover; `transition` option for a verbatim CSS transition shared by hover/focus/groupHover.
+- New universal interaction/accessibility options applied after every component's `set()`: `group`, `groupHover`, `aria`, `role`, `tabIndex`, `lang`, `title`, `copy` (+ `copied`), `spy` (with `spy.line`, `spy.center`), `hideOnScroll`.
+- New universal motion options (behaviours module): `reveal` (with `by: "word"|"line"`, `stagger`, `once`, etc.), `count`, `pin` (including media-query variants), `scrub`.
+- `onScroll` now does nothing under `prefers-reduced-motion: reduce` instead of jumping to an end state.
+- `loop` honours `prefers-reduced-motion`: keyframes still run but settle instantly on the end state.
+- Animations driven by `animate()` (sidebar open/close, scroll-triggered, in-view) fall back to writing the final frame instead of throwing when Web Animations or `IntersectionObserver` is unavailable (jsdom, old WebViews).
+- Theme defaults now respect inheritance: a themed default no longer overwrites a value already set by an ancestor (themed component or inline style), instead of stamping every component individually.
+- Composite components now release child components they created when `destroy()` is called (`_adopt`), in addition to `Des.destroy()`.
+- `clipPath` only applies as a CSS value; non-CSS strings (e.g. `img`'s SVG path data) are left for the component's own handler.
+- `animation` option: a bare number is now treated as seconds (`0.3` → `"0.3s"`) instead of being written verbatim.
+
+### Fixed
+- `resprop` registering the same array twice (components that call it from both their own `set()` and `commonMethods`) no longer double-applies/misreads entries, which previously caused e.g. a `{min: 900, position: "sticky"}` wrap to stay sticky at every width once rendered wide.
+- `resprop`/`respad`/`resmar` now re-run on a microtask after `set()` finishes, instead of a `setTimeout(0)`, avoiding a visible layout flash on prerendered pages.
+- `respad`/`resmar` (deduplicated into shared `_responsiveBox`) no longer get stuck on the last matched breakpoint's value once the viewport leaves its range; they fall back correctly to the base option or original inline value.
+- `transformAnim`'s default duration no longer mutates the caller's own transform spec object.
+- Fixed a typo/duration bug where `obj.op.duration` was read instead of `transform.duration`.
+- `loop()` now also works on components (e.g. `RadioGroup`) that keep their root node in `el` rather than `res`.
+- `shadow` design-op handling now reads the op from the active query/design node rather than only `this.options.shadow`, allowing elements to have their own unrelated `shadow` option.
+
+### Breaking
+- Wrapper elements no longer force `display: inline-block` unconditionally; it is now only applied when the element is actually an inline box. Elements that already had `display: block/flex/grid` keep that display instead of being shrunk to `inline-block`, which may change layout for existing pages relying on the old forced behavior (notably scrollers, tabs, and marquees).
+- `resprop`'s `exact`/per-breakpoint descriptor keys `min`, `max`, `container`, and `media` are now reserved and excluded from being written as style properties (previously only `resprop`, `breakpoint`, `value`, `values`, `range` were excluded).
+
+## 1.5.7 — 2026-11-13
+
+1.5.6 was tagged but never published, so this version carries its change.
+
+### Fixed
+- Raster effects no longer turn solid black in Chrome 157, where the captured element image has no width or height. The size now comes from `getElementImageDefaultSize()`.
+
 ## 1.5.5 — 2026-11-09
 
 ### Added
