@@ -502,6 +502,10 @@ Generated per release from the source diff.
 - Internal: added a unit test pinning `CONTENT_SLOT` equal between `element-mapper.js` and `validate-nodes.js` (previously the two had drifted, e.g. over `stack`), and changed the drift test to iterate the element registry rather than one of the two maps, so a type missing from both is now caught.
 - Internal: per-element-type option descriptions (`@scoped`/`@` annotations) added as comments in `element-mapper.js` for use by `scripts/generate-schema.mjs`, replacing name-based first-writer-wins documentation lookup that had caused `items` docs for `picker` to be served for `cards`, `nav`, `sideNav`, `table`, and `ulist`.
 
+## 1.3.5 — 2026-09-04
+
+Maintenance release: a rebuilt bundle, with no change to the library.
+
 ## 1.3.4 — 2026-09-04
 
 ### Added
@@ -650,6 +654,11 @@ Generated per release from the source diff.
 
 ### Fixed
 - Nav rendering no longer throws when `items` supplies a number of entries other than exactly three (previously assumed three fixed slots).
+
+## 1.2.9 — 2026-08-25
+
+### Docs
+- README: new sections on requirements, the repository layout, reproducing the published measurements, methodology, citing, and license and contributing.
 
 ## 1.2.8 — 2026-08-20
 
