@@ -30,6 +30,7 @@ Generated per release from the source diff.
 - MCP tool description and CLI help text for `check`/`check_page` expanded to document the new effects-check behavior.
 
 ### Breaking
+- `Code` shows its `code` as plain text. Pass plain source, not HTML: `&lt;`, `<br>` and ready-made highlighting now appear as characters.
 - `checkPage`'s returned object now always includes a `warnings` array; code that enumerates or asserts the exact shape of the result may need updating.
 
 ## 1.5.5 — 2026-11-09
