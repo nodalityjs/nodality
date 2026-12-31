@@ -295,20 +295,21 @@ suite rather than proved formally.
 
 ## Citing
 
-If you use Nodality in research, please cite the paper rather than this
-repository:
+If you use Nodality, please cite the software, with the version you used:
 
-> Vabroušek, F. Nodality: a node-based declarative transformation pipeline for
-> static UI generation. *PeerJ Computer Science*. (Under review.)
+> Vabroušek, F. 2026. *Nodality* (version 1.7.0) [Computer software].
+> https://github.com/nodalityjs/nodality
 
-For agent generation (the generate → check → repair loop and the token counts):
+If you use the method for responsive breakpoints, please also cite:
 
-> Vabroušek, F., Jašek, R., Vala, R. Token-Optimal Declarative UI Generation
-> for AI-Assisted Software Engineering. *IEEE FLLM 2026*. (To appear.)
+> Vabroušek, F., Jašek, R., Vala, R. 2026. Solving Responsive Breakpoints from
+> Content: Exact Critical Widths for Declarative Web Pages. *Algorithms* 19(12),
+> 1101. https://doi.org/10.3390/a19121101
 
-For the measurements specifically, cite the data deposit:
+For the measurements, cite the data deposit:
 
-> Vabroušek, F. 2026. *Nodality benchmarks*. Zenodo. DOI 10.5281/zenodo.21610251.
+> Vabroušek, F. 2026. *Nodality benchmarks*. Zenodo.
+> https://doi.org/10.5281/zenodo.21610251
 
 ## License and contributing
 

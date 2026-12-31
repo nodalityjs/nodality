@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Nodality, please cite it as below, with the version you used."
+type: software
+title: Nodality
+version: 1.7.0
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/nodalityjs/nodality"
+url: "https://nodalityjs.github.io/"
+authors:
+  - family-names: Vabroušek
+    given-names: Filip
